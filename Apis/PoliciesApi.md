@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Loads or replaces a Conjur policy document.
 
-    Loads or replaces a Conjur policy document.  **Any policy data which already exists on the server but is not explicitly specified in the new policy file will be deleted!**.
+Loads or replaces a Conjur policy document.  **Any policy data which already exists on the server but is not explicitly specified in the new policy file will be deleted!**.
 
 ### Parameters
 
@@ -44,7 +44,7 @@ Name | Type | Description  | Notes
 
 Modifies an existing Conjur policy.
 
-    Modifies an existing Conjur policy. Data may be explicitly deleted using the &#x60;!delete&#x60;, &#x60;!revoke&#x60;, and &#x60;!deny&#x60; statements. Unlike &#x60;replace&#x60; mode, no data is ever implicitly deleted.  ##### Permissions required &#x60;create&#x60; privilege on the policy.
+Modifies an existing Conjur policy. Data may be explicitly deleted using the `!delete`, `!revoke`, and `!deny` statements. Unlike `replace` mode, no data is ever implicitly deleted.  ##### Permissions required `create` privilege on the policy.
 
 ### Parameters
 
@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 Adds data to the existing Conjur policy.
 
-    Adds data to the existing Conjur policy. Deletions are not allowed. Any policy objects that exist on the server but are omitted from the policy file will not be deleted and any explicit deletions in the policy file will result in an error. ##### Permissions required &#x60;create&#x60; privilege on the policy.
+Adds data to the existing Conjur policy. Deletions are not allowed. Any policy objects that exist on the server but are omitted from the policy file will not be deleted and any explicit deletions in the policy file will result in an error. ##### Permissions required `create` privilege on the policy.
 
 ### Parameters
 

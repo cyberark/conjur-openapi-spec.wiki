@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Shows all public keys for a resource.
 
-    Shows all public keys for a resource as newline delimited string for compatibility with the authorized_keys SSH format.  Returns an empty string if the resource does not exist, to prevent attackers from determining whether a resource exists.
+Shows all public keys for a resource as newline delimited string for compatibility with the authorized_keys SSH format.  Returns an empty string if the resource does not exist, to prevent attackers from determining whether a resource exists.
 
 ### Parameters
 

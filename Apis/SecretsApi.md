@@ -15,14 +15,14 @@ Method | HTTP request | Description
 
 Creates a secret value within the specified variable.
 
-    Creates a secret value within the specified Variable.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
+Creates a secret value within the specified Variable.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
 
 ### Parameters
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource - in almost all cases this should be &#x60;variable&#x60; | [default to null]
+ **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **expirations** | **String**| Tells the server to reset the variables expiration date | [optional] [default to null]
  **body** | **File**| Secret data | [optional]
@@ -46,14 +46,14 @@ null (empty response body)
 
 Fetches the value of a secret from the specified Variable.
 
-    Fetches the value of a secret from the specified Variable. The latest version will be retrieved unless the version parameter is specified. The twenty most recent secret versions are retained.  The secret data is returned in the response body.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
+Fetches the value of a secret from the specified Variable. The latest version will be retrieved unless the version parameter is specified. The twenty most recent secret versions are retained.  The secret data is returned in the response body.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
 
 ### Parameters
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource - in almost all cases this should be &#x60;variable&#x60; | [default to null]
+ **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **version** | **Integer**| (**Optional**) Version you want to retrieve (Conjur keeps the last 20 versions of a secret) | [optional] [default to null]
 
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 Fetch multiple secrets
 
-    Fetches multiple secret values in one invocation. It’s faster to fetch secrets in batches than to fetch them one at a time.
+Fetches multiple secret values in one invocation. It’s faster to fetch secrets in batches than to fetch them one at a time.
 
 ### Parameters
 
