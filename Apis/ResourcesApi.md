@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getResource**](ResourcesApi.md#getResource) | **GET** /resources/{account}/{kind}/{identifier} | Shows a description of a single resource.
-[**getResources**](ResourcesApi.md#getResources) | **GET** /resources | Lists resources within an organization account.
-[**getResourcesOnAccount**](ResourcesApi.md#getResourcesOnAccount) | **GET** /resources/{account} | Lists resources within an organization account.
-[**getSimilarResourcesOnAccount**](ResourcesApi.md#getSimilarResourcesOnAccount) | **GET** /resources/{account}/{kind} | Lists resources of the same kind within an organization account.
+[**getResource**](ResourcesApi#getResource) | **GET** /resources/{account}/{kind}/{identifier} | Shows a description of a single resource.
+[**getResources**](ResourcesApi#getResources) | **GET** /resources | Lists resources within an organization account.
+[**getResourcesOnAccount**](ResourcesApi#getResourcesOnAccount) | **GET** /resources/{account} | Lists resources within an organization account.
+[**getSimilarResourcesOnAccount**](ResourcesApi#getSimilarResourcesOnAccount) | **GET** /resources/{account}/{kind} | Lists resources of the same kind within an organization account.
 
 
 <a name="getResource"></a>
@@ -32,11 +32,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -66,11 +66,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -100,11 +100,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -134,11 +134,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

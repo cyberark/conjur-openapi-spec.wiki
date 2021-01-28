@@ -4,9 +4,9 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createVariable**](SecretsApi.md#createVariable) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
-[**getVariable**](SecretsApi.md#getVariable) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
-[**getVariables**](SecretsApi.md#getVariables) | **GET** /secrets | Fetch multiple secrets
+[**createVariable**](SecretsApi#createVariable) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
+[**getVariable**](SecretsApi#getVariable) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
+[**getVariables**](SecretsApi#getVariables) | **GET** /secrets | Fetch multiple secrets
 
 
 <a name="createVariable"></a>
@@ -33,7 +33,7 @@ null (empty response body)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -59,11 +59,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -86,11 +86,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

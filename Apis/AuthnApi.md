@@ -4,13 +4,13 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**authenticate**](AuthnApi.md#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
-[**authenticateService**](AuthnApi.md#authenticateService) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
-[**login**](AuthnApi.md#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
-[**rotateApiKey**](AuthnApi.md#rotateApiKey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
-[**serviceLogin**](AuthnApi.md#serviceLogin) | **GET** /{authenticator}/{service_id}/{account}/login | Login with the given authenticator
-[**setPassword**](AuthnApi.md#setPassword) | **PUT** /authn/{account}/password | Changes a user’s password.
-[**updateAuthenticatorConfig**](AuthnApi.md#updateAuthenticatorConfig) | **PATCH** /{authenticator}/{service_id}/{account} | Updates the authenticators configuration
+[**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
+[**authenticateService**](AuthnApi#authenticateService) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
+[**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
+[**rotateApiKey**](AuthnApi#rotateApiKey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
+[**serviceLogin**](AuthnApi#serviceLogin) | **GET** /{authenticator}/{service_id}/{account}/login | Login with the given authenticator
+[**setPassword**](AuthnApi#setPassword) | **PUT** /authn/{account}/password | Changes a user’s password.
+[**updateAuthenticatorConfig**](AuthnApi#updateAuthenticatorConfig) | **PATCH** /{authenticator}/{service_id}/{account} | Updates the authenticators configuration
 
 
 <a name="authenticate"></a>
@@ -33,11 +33,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -65,11 +65,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -88,16 +88,16 @@ Passwords are stored in the Conjur database using `bcrypt` with a work factor of
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**Authenticators**](..//Models/.md)| The Authenticator | [default to null] [enum: authn, authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
+ **authenticator** | [**Authenticators**](./Authenticators)| The Authenticator | [default to null] [enum: authn, authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
  **account** | **String**| Organization account name | [default to null]
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](Home#basicAuth)
 
 ### HTTP request headers
 
@@ -116,17 +116,17 @@ Any role can rotate its own API key. The name and password or current API key of
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**Authenticators**](..//Models/.md)| The authenticator | [default to null] [enum: authn, authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
+ **authenticator** | [**Authenticators**](./Authenticators)| The authenticator | [default to null] [enum: authn, authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
  **account** | **String**| Organization account name | [default to null]
  **role** | **String**| (**Optional**) role specifier in `{kind}:{identifier}` format ##### Permissions required `update` privilege on the role whose API key is being rotated. | [optional] [default to null]
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth), [conjurAuth](../README.md#conjurAuth)
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -145,17 +145,17 @@ Passwords are stored in the Conjur database using `bcrypt` with a work factor of
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**ExternalAuthenticators**](..//Models/.md)| The authenticator to login with | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
+ **authenticator** | [**ExternalAuthenticators**](./ExternalAuthenticators)| The authenticator to login with | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
  **serviceId** | **String**| The service id of the authenticator | [default to null]
  **account** | **String**| Organization account name | [default to null]
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](Home#basicAuth)
 
 ### HTTP request headers
 
@@ -183,7 +183,7 @@ null (empty response body)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth)
+[basicAuth](Home#basicAuth)
 
 ### HTTP request headers
 
@@ -202,7 +202,7 @@ Allows you to either enable or disable a given authenticator > This endpoint is 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**ExternalAuthenticators**](..//Models/.md)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
+ **authenticator** | [**ExternalAuthenticators**](./ExternalAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
  **serviceId** | **String**| The service id of the authenticator | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **enabled** | **Boolean**|  | [optional] [default to null]
@@ -213,7 +213,7 @@ null (empty response body)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

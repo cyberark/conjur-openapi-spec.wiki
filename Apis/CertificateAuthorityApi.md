@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**sign**](CertificateAuthorityApi.md#sign) | **POST** /ca/{account}/{service_id}/sign | Gets a signed certificate from the configured Certificate Authority service.
+[**sign**](CertificateAuthorityApi#sign) | **POST** /ca/{account}/{service_id}/sign | Gets a signed certificate from the configured Certificate Authority service.
 
 
 <a name="sign"></a>
@@ -27,11 +27,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CertificateJson**](..//Models/CertificateJson.md)
+[**CertificateJson**](CertificateJson)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

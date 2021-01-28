@@ -4,9 +4,9 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**addMember**](RolesApi.md#addMember) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
-[**deleteMember**](RolesApi.md#deleteMember) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
-[**getRole**](RolesApi.md#getRole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
+[**addMember**](RolesApi#addMember) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
+[**deleteMember**](RolesApi#deleteMember) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
+[**getRole**](RolesApi#getRole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
 
 
 <a name="addMember"></a>
@@ -33,7 +33,7 @@ null (empty response body)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -64,7 +64,7 @@ null (empty response body)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -97,11 +97,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -7,5 +7,5 @@ Name | Type | Description | Notes
 **configured** | [**List**](string.md) | The authenticators configured on the Conjur server | [optional] [default to null]
 **enabled** | [**List**](string.md) | The authenticators enabled on the Conjur server | [optional] [default to null]
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../Home#documentation-for-models) [[Back to API list]](../Home#documentation-for-api-endpoints) [[Back to README]](../Home)
 

@@ -4,9 +4,9 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createHost**](HostFactoryApi.md#createHost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
-[**createHostToken**](HostFactoryApi.md#createHostToken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
-[**revokeHostToken**](HostFactoryApi.md#revokeHostToken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
+[**createHost**](HostFactoryApi#createHost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
+[**createHostToken**](HostFactoryApi#createHostToken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
+[**revokeHostToken**](HostFactoryApi#revokeHostToken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
 
 
 <a name="createHost"></a>
@@ -22,15 +22,15 @@ Creates a Host using the Host Factory and returns a JSON description of it.  Req
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**| Identifier of the host to be created. It will be created within the account of the host factory. | [default to null]
- **annotations** | [**Object**](..//Models/object.md)| Annotations to apply to the new host | [optional] [default to null]
+ **annotations** | [**Object**](./Object)| Annotations to apply to the new host | [optional] [default to null]
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -52,15 +52,15 @@ Name | Type | Description  | Notes
  **expiration** | **String**| `ISO 8601 datetime` denoting a requested expiration time. | [default to null]
  **hostFactory** | **String**| Fully qualified host factory ID | [default to null]
  **count** | **Integer**| Number of host tokens to create | [optional] [default to null]
- **cidr** | [**List**](..//Models/String.md)| Number of host tokens to create | [optional] [default to null]
+ **cidr** | [**List**](./List)| Number of host tokens to create | [optional] [default to null]
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -88,7 +88,7 @@ null (empty response body)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**authenticatorServiceStatus**](StatusApi.md#authenticatorServiceStatus) | **GET** /authn-{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
-[**authenticatorStatus**](StatusApi.md#authenticatorStatus) | **GET** /authn-{authenticator}/{account}/status | Details whether an authentication service has been configured properly
-[**authenticatorsIndex**](StatusApi.md#authenticatorsIndex) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
-[**whoAmI**](StatusApi.md#whoAmI) | **GET** /whoami | Provides information about the client making an API request.
+[**authenticatorServiceStatus**](StatusApi#authenticatorServiceStatus) | **GET** /authn-{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
+[**authenticatorStatus**](StatusApi#authenticatorStatus) | **GET** /authn-{authenticator}/{account}/status | Details whether an authentication service has been configured properly
+[**authenticatorsIndex**](StatusApi#authenticatorsIndex) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
+[**whoAmI**](StatusApi#whoAmI) | **GET** /whoami | Provides information about the client making an API request.
 
 
 <a name="authenticatorServiceStatus"></a>
@@ -28,11 +28,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AuthenticatorStatus**](..//Models/AuthenticatorStatus.md)
+[**AuthenticatorStatus**](AuthenticatorStatus)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -56,11 +56,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AuthenticatorStatus**](..//Models/AuthenticatorStatus.md)
+[**AuthenticatorStatus**](AuthenticatorStatus)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -80,11 +80,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AuthenticatorsResponse**](..//Models/AuthenticatorsResponse.md)
+[**AuthenticatorsResponse**](AuthenticatorsResponse)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth), [conjurAuth](../README.md#conjurAuth)
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -104,11 +104,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**WhoAmI**](..//Models/WhoAmI.md)
+[**WhoAmI**](WhoAmI)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

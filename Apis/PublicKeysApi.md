@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**showPublicKeys**](PublicKeysApi.md#showPublicKeys) | **GET** /public_keys/{account}/{kind}/{identifier} | Shows all public keys for a resource.
+[**showPublicKeys**](PublicKeysApi#showPublicKeys) | **GET** /public_keys/{account}/{kind}/{identifier} | Shows all public keys for a resource.
 
 
 <a name="showPublicKeys"></a>
@@ -25,11 +25,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**String**](..//Models/string.md)
+[**String**](string)
 
 ### Authorization
 
-[basicAuth](../README.md#basicAuth), [conjurAuth](../README.md#conjurAuth)
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -4,9 +4,9 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**loadPolicy**](PoliciesApi.md#loadPolicy) | **PUT** /policies/{account}/policy/{identifier} | Loads or replaces a Conjur policy document.
-[**modifyPolicy**](PoliciesApi.md#modifyPolicy) | **PATCH** /policies/{account}/policy/{identifier} | Modifies an existing Conjur policy.
-[**updatePolicy**](PoliciesApi.md#updatePolicy) | **POST** /policies/{account}/policy/{identifier} | Adds data to the existing Conjur policy.
+[**loadPolicy**](PoliciesApi#loadPolicy) | **PUT** /policies/{account}/policy/{identifier} | Loads or replaces a Conjur policy document.
+[**modifyPolicy**](PoliciesApi#modifyPolicy) | **PATCH** /policies/{account}/policy/{identifier} | Modifies an existing Conjur policy.
+[**updatePolicy**](PoliciesApi#updatePolicy) | **POST** /policies/{account}/policy/{identifier} | Adds data to the existing Conjur policy.
 
 
 <a name="loadPolicy"></a>
@@ -27,11 +27,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -56,11 +56,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -85,11 +85,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](..//Models/object.md)
+[**Object**](object)
 
 ### Authorization
 
-[conjurAuth](../README.md#conjurAuth)
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -8,5 +8,5 @@ Name | Type | Description | Notes
 **count** | [**Integer**](integer.md) | Number of host tokens to create | [optional] [default to null]
 **cidr** | [**List**](string.md) | Number of host tokens to create | [optional] [default to null]
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../Home#documentation-for-models) [[Back to API list]](../Home#documentation-for-api-endpoints) [[Back to README]](../Home)
 
