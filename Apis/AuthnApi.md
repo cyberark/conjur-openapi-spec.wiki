@@ -6,7 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 [**authenticateService**](AuthnApi#authenticateService) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
+[**gcpAuthenticate**](AuthnApi#gcpAuthenticate) | **POST** /authn-gcp/{account}/authenticate | Authenticate with Conjur via Google Cloud Platform
 [**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
+[**oidcAuthenticate**](AuthnApi#oidcAuthenticate) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 [**rotateApiKey**](AuthnApi#rotateApiKey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
 [**serviceLogin**](AuthnApi#serviceLogin) | **GET** /{authenticator}/{service_id}/{account}/login | Login with the given authenticator
 [**setPassword**](AuthnApi#setPassword) | **PUT** /authn/{account}/password | Changes a user’s password.
@@ -76,6 +78,35 @@ Name | Type | Description  | Notes
 - **Content-Type**: text/plain
 - **Accept**: text/plain
 
+<a name="gcpAuthenticate"></a>
+# **gcpAuthenticate**
+> String gcpAuthenticate(account, acceptEncoding, jwt)
+
+Authenticate with Conjur via Google Cloud Platform
+
+A client can obtain an access token by presenting a valid JWT identity token
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account** | **String**| Organization account name | [default to null]
+ **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to null] [enum: base64]
+ **jwt** | **String**|  | [optional] [default to null]
+
+### Return type
+
+[**String**](string)
+
+### Authorization
+
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/x-www-form-urlencoded
+- **Accept**: text/plain
+
 <a name="login"></a>
 # **login**
 > String login(authenticator, account)
@@ -102,6 +133,35 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: text/plain
+
+<a name="oidcAuthenticate"></a>
+# **oidcAuthenticate**
+> String oidcAuthenticate(serviceId, account, idToken)
+
+Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
+
+A client can obtain an access token by presenting a valid OpenID ID token. The client must first authenticate with the OpenID provider, then pass the id token to the conjur server to retrieve an API token
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **serviceId** | **String**| The authenticator service | [default to null]
+ **account** | **String**| Organization account name | [default to null]
+ **idToken** | **String**|  | [optional] [default to null]
+
+### Return type
+
+[**String**](string)
+
+### Authorization
+
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/x-www-form-urlencoded
 - **Accept**: text/plain
 
 <a name="rotateApiKey"></a>

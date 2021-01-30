@@ -9,7 +9,9 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AuthnApi* | [**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 *AuthnApi* | [**authenticateService**](AuthnApi#authenticateservice) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
+*AuthnApi* | [**gcpAuthenticate**](AuthnApi#gcpauthenticate) | **POST** /authn-gcp/{account}/authenticate | Authenticate with Conjur via Google Cloud Platform
 *AuthnApi* | [**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
+*AuthnApi* | [**oidcAuthenticate**](AuthnApi#oidcauthenticate) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 *AuthnApi* | [**rotateApiKey**](AuthnApi#rotateapikey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
 *AuthnApi* | [**serviceLogin**](AuthnApi#servicelogin) | **GET** /{authenticator}/{service_id}/{account}/login | Login with the given authenticator
 *AuthnApi* | [**setPassword**](AuthnApi#setpassword) | **PUT** /authn/{account}/password | Changes a user’s password.
@@ -50,6 +52,8 @@ Class | Method | HTTP request | Description
  - [ExternalAuthenticators](./ExternalAuthenticators)
  - [HostFactoryTokenRequest](./HostFactoryTokenRequest)
  - [InlineObject](./InlineObject)
+ - [InlineObject1](./InlineObject1)
+ - [InlineObject2](./InlineObject2)
  - [WhoAmI](./WhoAmI)
 
 
