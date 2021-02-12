@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 [**authenticateService**](AuthnApi#authenticateService) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 [**gcpAuthenticate**](AuthnApi#gcpAuthenticate) | **POST** /authn-gcp/{account}/authenticate | Authenticate with Conjur via Google Cloud Platform
+[**k8sInjectClientCert**](AuthnApi#k8sInjectClientCert) | **POST** /authn-k8s/{service_id}/inject_client_cert | Requests a client certificate injection into the desired K8s pod
 [**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
 [**oidcAuthenticate**](AuthnApi#oidcAuthenticate) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 [**rotateApiKey**](AuthnApi#rotateApiKey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
@@ -106,6 +107,35 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/x-www-form-urlencoded
 - **Accept**: text/plain
+
+<a name="k8sInjectClientCert"></a>
+# **k8sInjectClientCert**
+> k8sInjectClientCert(serviceId, body, hostIdPrefix)
+
+Requests a client certificate injection into the desired K8s pod
+
+This request sends a Certificate Signing Request to Conjur, which in uses the Kubernetes API to inject a certificate into the desired pod. This endpoint requires a properly configured Conjur Certificate Authority service alongside a properly configured K8s authenticator.
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **serviceId** | **String**| The service id of the K8s authenticator | [default to null]
+ **body** | **String**| The body of the request is a CSR |
+ **hostIdPrefix** | **String**| Host ID prefix | [optional] [default to null]
+
+### Return type
+
+null (empty response body)
+
+### Authorization
+
+[conjurAuth](Home#conjurAuth)
+
+### HTTP request headers
+
+- **Content-Type**: text/plain
+- **Accept**: Not defined
 
 <a name="login"></a>
 # **login**

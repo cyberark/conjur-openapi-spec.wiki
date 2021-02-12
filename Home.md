@@ -10,6 +10,7 @@ Class | Method | HTTP request | Description
 *AuthnApi* | [**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 *AuthnApi* | [**authenticateService**](AuthnApi#authenticateservice) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 *AuthnApi* | [**gcpAuthenticate**](AuthnApi#gcpauthenticate) | **POST** /authn-gcp/{account}/authenticate | Authenticate with Conjur via Google Cloud Platform
+*AuthnApi* | [**k8sInjectClientCert**](AuthnApi#k8sinjectclientcert) | **POST** /authn-k8s/{service_id}/inject_client_cert | Requests a client certificate injection into the desired K8s pod
 *AuthnApi* | [**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
 *AuthnApi* | [**oidcAuthenticate**](AuthnApi#oidcauthenticate) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
 *AuthnApi* | [**rotateApiKey**](AuthnApi#rotateapikey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
