@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
 
 <a name="getVariables"></a>
 # **getVariables**
-> Object getVariables(variableIds)
+> Object getVariables(variableIds, acceptEncoding)
 
 Fetch multiple secrets
 
@@ -83,6 +83,7 @@ Fetches multiple secret values in one invocation. It’s faster to fetch secrets
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variableIds** | **String**| Comma-delimited, URL-encoded resource IDs of the variables. | [default to null]
+ **acceptEncoding** | **String**| Set the encoding of the response object | [optional] [default to null] [enum: base64]
 
 ### Return type
 
