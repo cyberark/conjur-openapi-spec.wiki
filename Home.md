@@ -7,16 +7,19 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AuthnApi* | [**authenticate**](AuthnApi#authenticate) | **POST** /{authenticator}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
-*AuthnApi* | [**authenticateService**](AuthnApi#authenticateservice) | **POST** /{authenticator}/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
-*AuthnApi* | [**gcpAuthenticate**](AuthnApi#gcpauthenticate) | **POST** /authn-gcp/{account}/authenticate | Authenticate with Conjur via Google Cloud Platform
-*AuthnApi* | [**k8sInjectClientCert**](AuthnApi#k8sinjectclientcert) | **POST** /authn-k8s/{service_id}/inject_client_cert | Requests a client certificate injection into the desired K8s pod
-*AuthnApi* | [**login**](AuthnApi#login) | **GET** /{authenticator}/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
-*AuthnApi* | [**oidcAuthenticate**](AuthnApi#oidcauthenticate) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token, which can be used to authenticate requests to (most of) the rest of the Conjur API.
-*AuthnApi* | [**rotateApiKey**](AuthnApi#rotateapikey) | **PUT** /{authenticator}/{account}/api_key | Rotates a user’s API key.
-*AuthnApi* | [**serviceLogin**](AuthnApi#servicelogin) | **GET** /{authenticator}/{service_id}/{account}/login | Login with the given authenticator
-*AuthnApi* | [**setPassword**](AuthnApi#setpassword) | **PUT** /authn/{account}/password | Changes a user’s password.
-*AuthnApi* | [**updateAuthenticatorConfig**](AuthnApi#updateauthenticatorconfig) | **PATCH** /{authenticator}/{service_id}/{account} | Updates the authenticators configuration
+*AuthenticationApi* | [**changePassword**](AuthenticationApi#changepassword) | **PUT** /authn/{account}/password | Changes a user’s password.
+*AuthenticationApi* | [**enableAuthenticatorInstance**](AuthenticationApi#enableauthenticatorinstance) | **PATCH** /{authenticator}/{service_id}/{account} | Enables or disables authenticator service instances.
+*AuthenticationApi* | [**getAPIKey**](AuthenticationApi#getapikey) | **GET** /authn/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
+*AuthenticationApi* | [**getAPIKeyViaLDAP**](AuthenticationApi#getapikeyvialdap) | **GET** /authn-ldap/{service_id}/{account}/login | Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication.
+*AuthenticationApi* | [**getAccessToken**](AuthenticationApi#getaccesstoken) | **POST** /authn/{account}/{login}/authenticate | Gets a short-lived access token, which is required in the header of most subsequent API requests.
+*AuthenticationApi* | [**getAccessTokenViaAWS**](AuthenticationApi#getaccesstokenviaaws) | **POST** /authn-iam/{service_id}/{account}/{login}/authenticate | Get a short-lived access token for applications running in AWS.
+*AuthenticationApi* | [**getAccessTokenViaAzure**](AuthenticationApi#getaccesstokenviaazure) | **POST** /authn-azure/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Azure.
+*AuthenticationApi* | [**getAccessTokenViaGCP**](AuthenticationApi#getaccesstokenviagcp) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform.
+*AuthenticationApi* | [**getAccessTokenViaKubernetes**](AuthenticationApi#getaccesstokenviakubernetes) | **POST** /authn-k8s/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Kubernetes.
+*AuthenticationApi* | [**getAccessTokenViaLDAP**](AuthenticationApi#getaccesstokenvialdap) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API.
+*AuthenticationApi* | [**getAccessTokenViaOIDC**](AuthenticationApi#getaccesstokenviaoidc) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API.
+*AuthenticationApi* | [**k8sInjectClientCert**](AuthenticationApi#k8sinjectclientcert) | **POST** /authn-k8s/{service_id}/inject_client_cert | For applications running in Kubernetes; sends Conjur a certificate signing request (CSR) and requests a client certificate injected into the application's Kubernetes pod.
+*AuthenticationApi* | [**rotateApiKey**](AuthenticationApi#rotateapikey) | **PUT** /authn/{account}/api_key | Rotates a role's API key.
 *CertificateAuthorityApi* | [**sign**](CertificateAuthorityApi#sign) | **POST** /ca/{account}/{service_id}/sign | Gets a signed certificate from the configured Certificate Authority service.
 *HostFactoryApi* | [**createHost**](HostFactoryApi#createhost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
 *HostFactoryApi* | [**createHostToken**](HostFactoryApi#createhosttoken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
@@ -45,16 +48,16 @@ Class | Method | HTTP request | Description
 ## Documentation for Models
 
  - [AuthenticatorStatus](./AuthenticatorStatus)
- - [Authenticators](./Authenticators)
  - [AuthenticatorsResponse](./AuthenticatorsResponse)
+ - [AzureIdentityToken](./AzureIdentityToken)
  - [CertificateJson](./CertificateJson)
  - [CreateHostRequest](./CreateHostRequest)
  - [CsrBody](./CsrBody)
- - [ExternalAuthenticators](./ExternalAuthenticators)
+ - [GoogleIdentityToken](./GoogleIdentityToken)
  - [HostFactoryTokenRequest](./HostFactoryTokenRequest)
  - [InlineObject](./InlineObject)
- - [InlineObject1](./InlineObject1)
- - [InlineObject2](./InlineObject2)
+ - [OIDCToken](./OIDCToken)
+ - [ServiceAuthenticators](./ServiceAuthenticators)
  - [WhoAmI](./WhoAmI)
 
 
@@ -72,4 +75,9 @@ Class | Method | HTTP request | Description
 - **Type**: API key
 - **API key parameter name**: Authorization
 - **Location**: HTTP header
+
+<a name="conjurKubernetesMutualTls"></a>
+### conjurKubernetesMutualTls
+
+- **Type**: HTTP basic authentication
 

@@ -84,7 +84,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth)
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
 
 ### HTTP request headers
 
