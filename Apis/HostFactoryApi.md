@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 <a name="revokeHostToken"></a>
 # **revokeHostToken**
-> revokeHostToken(token, body)
+> revokeHostToken(token)
 
 Revokes a token, immediately disabling it.
 
@@ -80,7 +80,6 @@ Revokes a token, immediately disabling it.  ##### Permissions required  `update`
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **String**| The host factory token to revoke | [default to null]
- **body** | **String**|  | [optional]
 
 ### Return type
 
@@ -92,6 +91,6 @@ null (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: text/plain
+- **Content-Type**: Not defined
 - **Accept**: Not defined
 
