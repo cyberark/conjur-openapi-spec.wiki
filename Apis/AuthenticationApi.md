@@ -60,7 +60,7 @@ Allows you to either enable or disable a given authenticator service instance. W
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
- **serviceId** | **String**| URL-encoded service id of the authenticator | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **enabled** | **Boolean**|  | [optional] [default to null]
 
@@ -116,7 +116,7 @@ Exchange your LDAP credentials for a Conjur API key. Once the API key is obtaine
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded service ID of the authenticator | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
 
 ### Return type
@@ -174,7 +174,7 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded authenticator service ID | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For hosts, the login name is `host/<host-id>` | [default to null]
  **body** | **String**| AWS Signature header |
@@ -205,7 +205,7 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded authenticator service ID | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
@@ -265,7 +265,7 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded authenticator service ID | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
@@ -295,7 +295,7 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded authenticator service ID | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
@@ -326,7 +326,7 @@ Use the OIDC Authenticator to leverage the identity layer provided by OIDC to au
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded service ID | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **idToken** | **String**|  | [optional] [default to null]
 
@@ -355,7 +355,7 @@ This request sends a Certificate Signing Request to Conjur, which uses the Kuber
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-encoded service ID of the K8s authenticator | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **body** | **String**| Valid certificate signing request that includes the host identity suffix as the CSR common name |
  **hostIdPrefix** | **String**| Dot-separated policy tree, prefixed by `host.`, where the application identity is defined | [optional] [default to null]
 

@@ -4,14 +4,14 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**addMember**](RolesApi#addMember) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
-[**deleteMember**](RolesApi#deleteMember) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
-[**getRole**](RolesApi#getRole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
+[**addMemberToRole**](RolesApi#addMemberToRole) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
+[**removeMemberFromRole**](RolesApi#removeMemberFromRole) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
+[**showRole**](RolesApi#showRole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
 
 
-<a name="addMember"></a>
-# **addMember**
-> addMember(account, kind, identifier, members, member)
+<a name="addMemberToRole"></a>
+# **addMemberToRole**
+> addMemberToRole(account, kind, identifier, members, member)
 
 Update or modify an existing role membership
 
@@ -40,9 +40,9 @@ null (empty response body)
 - **Content-Type**: Not defined
 - **Accept**: Not defined
 
-<a name="deleteMember"></a>
-# **deleteMember**
-> deleteMember(account, kind, identifier, members, member)
+<a name="removeMemberFromRole"></a>
+# **removeMemberFromRole**
+> removeMemberFromRole(account, kind, identifier, members, member)
 
 Deletes an existing role membership
 
@@ -71,9 +71,9 @@ null (empty response body)
 - **Content-Type**: Not defined
 - **Accept**: Not defined
 
-<a name="getRole"></a>
-# **getRole**
-> Object getRole(account, kind, identifier, all, memberships, members, offset, limit, count, search, graph)
+<a name="showRole"></a>
+# **showRole**
+> Object showRole(account, kind, identifier, all, memberships, members, offset, limit, count, search, graph)
 
 Get role information
 

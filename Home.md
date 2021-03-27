@@ -22,25 +22,25 @@ Class | Method | HTTP request | Description
 *AuthenticationApi* | [**rotateApiKey**](AuthenticationApi#rotateapikey) | **PUT** /authn/{account}/api_key | Rotates a role's API key.
 *CertificateAuthorityApi* | [**sign**](CertificateAuthorityApi#sign) | **POST** /ca/{account}/{service_id}/sign | Gets a signed certificate from the configured Certificate Authority service.
 *HostFactoryApi* | [**createHost**](HostFactoryApi#createhost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
-*HostFactoryApi* | [**createHostToken**](HostFactoryApi#createhosttoken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
-*HostFactoryApi* | [**revokeHostToken**](HostFactoryApi#revokehosttoken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
-*PoliciesApi* | [**loadPolicy**](PoliciesApi#loadpolicy) | **PUT** /policies/{account}/policy/{identifier} | Loads or replaces a Conjur policy document.
-*PoliciesApi* | [**modifyPolicy**](PoliciesApi#modifypolicy) | **PATCH** /policies/{account}/policy/{identifier} | Modifies an existing Conjur policy.
-*PoliciesApi* | [**updatePolicy**](PoliciesApi#updatepolicy) | **POST** /policies/{account}/policy/{identifier} | Adds data to the existing Conjur policy.
+*HostFactoryApi* | [**createToken**](HostFactoryApi#createtoken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
+*HostFactoryApi* | [**revokeToken**](HostFactoryApi#revoketoken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
+*PoliciesApi* | [**loadPolicy**](PoliciesApi#loadpolicy) | **POST** /policies/{account}/policy/{identifier} | Adds data to the existing Conjur policy.
+*PoliciesApi* | [**replacePolicy**](PoliciesApi#replacepolicy) | **PUT** /policies/{account}/policy/{identifier} | Loads or replaces a Conjur policy document.
+*PoliciesApi* | [**updatePolicy**](PoliciesApi#updatepolicy) | **PATCH** /policies/{account}/policy/{identifier} | Modifies an existing Conjur policy.
 *PublicKeysApi* | [**showPublicKeys**](PublicKeysApi#showpublickeys) | **GET** /public_keys/{account}/{kind}/{identifier} | Shows all public keys for a resource.
-*ResourcesApi* | [**getResource**](ResourcesApi#getresource) | **GET** /resources/{account}/{kind}/{identifier} | Shows a description of a single resource.
-*ResourcesApi* | [**getResources**](ResourcesApi#getresources) | **GET** /resources | Lists resources within an organization account.
-*ResourcesApi* | [**getResourcesOnAccount**](ResourcesApi#getresourcesonaccount) | **GET** /resources/{account} | Lists resources within an organization account.
-*ResourcesApi* | [**getSimilarResourcesOnAccount**](ResourcesApi#getsimilarresourcesonaccount) | **GET** /resources/{account}/{kind} | Lists resources of the same kind within an organization account.
-*RolesApi* | [**addMember**](RolesApi#addmember) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
-*RolesApi* | [**deleteMember**](RolesApi#deletemember) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
-*RolesApi* | [**getRole**](RolesApi#getrole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
-*SecretsApi* | [**createVariable**](SecretsApi#createvariable) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
-*SecretsApi* | [**getVariable**](SecretsApi#getvariable) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
-*SecretsApi* | [**getVariables**](SecretsApi#getvariables) | **GET** /secrets | Fetch multiple secrets
-*StatusApi* | [**authenticatorServiceStatus**](StatusApi#authenticatorservicestatus) | **GET** /authn-{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
-*StatusApi* | [**authenticatorStatus**](StatusApi#authenticatorstatus) | **GET** /authn-{authenticator}/{account}/status | Details whether an authentication service has been configured properly
-*StatusApi* | [**authenticatorsIndex**](StatusApi#authenticatorsindex) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
+*ResourcesApi* | [**showResource**](ResourcesApi#showresource) | **GET** /resources/{account}/{kind}/{identifier} | Shows a description of a single resource.
+*ResourcesApi* | [**showResourcesForAccount**](ResourcesApi#showresourcesforaccount) | **GET** /resources/{account} | Lists resources within an organization account.
+*ResourcesApi* | [**showResourcesForAllAccounts**](ResourcesApi#showresourcesforallaccounts) | **GET** /resources | Lists resources within an organization account.
+*ResourcesApi* | [**showResourcesForKind**](ResourcesApi#showresourcesforkind) | **GET** /resources/{account}/{kind} | Lists resources of the same kind within an organization account.
+*RolesApi* | [**addMemberToRole**](RolesApi#addmembertorole) | **POST** /roles/{account}/{kind}/{identifier} | Update or modify an existing role membership
+*RolesApi* | [**removeMemberFromRole**](RolesApi#removememberfromrole) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
+*RolesApi* | [**showRole**](RolesApi#showrole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
+*SecretsApi* | [**createSecret**](SecretsApi#createsecret) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
+*SecretsApi* | [**getSecret**](SecretsApi#getsecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
+*SecretsApi* | [**getSecrets**](SecretsApi#getsecrets) | **GET** /secrets | Fetch multiple secrets
+*StatusApi* | [**getAuthenticators**](StatusApi#getauthenticators) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
+*StatusApi* | [**getGCPAuthenticatorStatus**](StatusApi#getgcpauthenticatorstatus) | **GET** /authn-gcp/{account}/status | Details whether an authentication service has been configured properly
+*StatusApi* | [**getServiceAuthenticatorStatus**](StatusApi#getserviceauthenticatorstatus) | **GET** /{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
 *StatusApi* | [**whoAmI**](StatusApi#whoami) | **GET** /whoami | Provides information about the client making an API request.
 
 

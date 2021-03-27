@@ -4,72 +4,15 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**authenticatorServiceStatus**](StatusApi#authenticatorServiceStatus) | **GET** /authn-{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
-[**authenticatorStatus**](StatusApi#authenticatorStatus) | **GET** /authn-{authenticator}/{account}/status | Details whether an authentication service has been configured properly
-[**authenticatorsIndex**](StatusApi#authenticatorsIndex) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
+[**getAuthenticators**](StatusApi#getAuthenticators) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
+[**getGCPAuthenticatorStatus**](StatusApi#getGCPAuthenticatorStatus) | **GET** /authn-gcp/{account}/status | Details whether an authentication service has been configured properly
+[**getServiceAuthenticatorStatus**](StatusApi#getServiceAuthenticatorStatus) | **GET** /{authenticator}/{service_id}/{account}/status | Details whether an authentication service has been configured properly
 [**whoAmI**](StatusApi#whoAmI) | **GET** /whoami | Provides information about the client making an API request.
 
 
-<a name="authenticatorServiceStatus"></a>
-# **authenticatorServiceStatus**
-> AuthenticatorStatus authenticatorServiceStatus(authenticator, serviceId, account)
-
-Details whether an authentication service has been configured properly
-
-Once the status webservice has been properly configured and the relevant user groups have been given permissions to access the status webservice, the users in those groups can check the status of the authenticator.
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **authenticator** | **String**| The type of authenticator | [default to null]
- **serviceId** | **String**| The ID of the authenticator provider | [default to null]
- **account** | **String**| The organization account name | [default to null]
-
-### Return type
-
-[**AuthenticatorStatus**](AuthenticatorStatus)
-
-### Authorization
-
-[conjurAuth](Home#conjurAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-<a name="authenticatorStatus"></a>
-# **authenticatorStatus**
-> AuthenticatorStatus authenticatorStatus(authenticator, account)
-
-Details whether an authentication service has been configured properly
-
-Once the status webservice has been properly configured and the relevant user groups have been given permissions to access the status webservice, the users in those groups can check the status of the authenticator.
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **authenticator** | **String**| The type of authenticator | [default to null] [enum: oidc, azure]
- **account** | **String**| The organization account name | [default to null]
-
-### Return type
-
-[**AuthenticatorStatus**](AuthenticatorStatus)
-
-### Authorization
-
-[conjurAuth](Home#conjurAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-<a name="authenticatorsIndex"></a>
-# **authenticatorsIndex**
-> AuthenticatorsResponse authenticatorsIndex()
+<a name="getAuthenticators"></a>
+# **getAuthenticators**
+> AuthenticatorsResponse getAuthenticators()
 
 Details about which authenticators are on the Conjur Server
 
@@ -85,6 +28,62 @@ This endpoint does not need any parameter.
 ### Authorization
 
 [basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getGCPAuthenticatorStatus"></a>
+# **getGCPAuthenticatorStatus**
+> AuthenticatorStatus getGCPAuthenticatorStatus(account)
+
+Details whether an authentication service has been configured properly
+
+Once the status webservice has been properly configured and the relevant user groups have been given permissions to access the status webservice, the users in those groups can check the status of the authenticator. This operation only supports the GCP authenticator See [Conjur Documentation](https://docs.conjur.org/Latest/en/Content/Integrations/Authn-status.htm) for details on setting up the authenticator status webservice. 
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account** | **String**| The organization account name | [default to null]
+
+### Return type
+
+[**AuthenticatorStatus**](AuthenticatorStatus)
+
+### Authorization
+
+[conjurAuth](Home#conjurAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getServiceAuthenticatorStatus"></a>
+# **getServiceAuthenticatorStatus**
+> AuthenticatorStatus getServiceAuthenticatorStatus(authenticator, serviceId, account)
+
+Details whether an authentication service has been configured properly
+
+Once the status webservice has been properly configured and the relevant user groups have been given permissions to access the status webservice, the users in those groups can check the status of the authenticator. Supported Authenticators: - Azure - OIDC Not Supported: - AWS IAM - Kubernetes - LDAP See [Conjur Documentation](https://docs.conjur.org/Latest/en/Content/Integrations/Authn-status.htm) for details on setting up the authenticator status webservice. 
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **authenticator** | **String**| The type of authenticator | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **account** | **String**| The organization account name | [default to null]
+
+### Return type
+
+[**AuthenticatorStatus**](AuthenticatorStatus)
+
+### Authorization
+
+[conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -4,14 +4,14 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createVariable**](SecretsApi#createVariable) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
-[**getVariable**](SecretsApi#getVariable) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
-[**getVariables**](SecretsApi#getVariables) | **GET** /secrets | Fetch multiple secrets
+[**createSecret**](SecretsApi#createSecret) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
+[**getSecret**](SecretsApi#getSecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
+[**getSecrets**](SecretsApi#getSecrets) | **GET** /secrets | Fetch multiple secrets
 
 
-<a name="createVariable"></a>
-# **createVariable**
-> createVariable(account, kind, identifier, expirations, body)
+<a name="createSecret"></a>
+# **createSecret**
+> createSecret(account, kind, identifier, expirations, body)
 
 Creates a secret value within the specified variable.
 
@@ -40,9 +40,9 @@ null (empty response body)
 - **Content-Type**: text/plain
 - **Accept**: Not defined
 
-<a name="getVariable"></a>
-# **getVariable**
-> String getVariable(account, kind, identifier, version)
+<a name="getSecret"></a>
+# **getSecret**
+> String getSecret(account, kind, identifier, version)
 
 Fetches the value of a secret from the specified Variable.
 
@@ -70,9 +70,9 @@ Name | Type | Description  | Notes
 - **Content-Type**: Not defined
 - **Accept**: text/plain
 
-<a name="getVariables"></a>
-# **getVariables**
-> Object getVariables(variableIds, acceptEncoding)
+<a name="getSecrets"></a>
+# **getSecrets**
+> Object getSecrets(variableIds, acceptEncoding)
 
 Fetch multiple secrets
 

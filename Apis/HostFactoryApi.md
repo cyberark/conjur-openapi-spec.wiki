@@ -5,8 +5,8 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createHost**](HostFactoryApi#createHost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
-[**createHostToken**](HostFactoryApi#createHostToken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
-[**revokeHostToken**](HostFactoryApi#revokeHostToken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
+[**createToken**](HostFactoryApi#createToken) | **POST** /host_factory_tokens | Creates one or more host identity tokens.
+[**revokeToken**](HostFactoryApi#revokeToken) | **DELETE** /host_factory_tokens/{token} | Revokes a token, immediately disabling it.
 
 
 <a name="createHost"></a>
@@ -37,9 +37,9 @@ Name | Type | Description  | Notes
 - **Content-Type**: application/x-www-form-urlencoded
 - **Accept**: application/json
 
-<a name="createHostToken"></a>
-# **createHostToken**
-> Object createHostToken(expiration, hostFactory, count, cidr)
+<a name="createToken"></a>
+# **createToken**
+> Object createToken(expiration, hostFactory, count, cidr)
 
 Creates one or more host identity tokens.
 
@@ -67,9 +67,9 @@ Name | Type | Description  | Notes
 - **Content-Type**: application/x-www-form-urlencoded
 - **Accept**: application/json
 
-<a name="revokeHostToken"></a>
-# **revokeHostToken**
-> revokeHostToken(token)
+<a name="revokeToken"></a>
+# **revokeToken**
+> revokeToken(token)
 
 Revokes a token, immediately disabling it.
 
