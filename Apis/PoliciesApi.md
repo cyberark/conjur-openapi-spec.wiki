@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 <a name="loadPolicy"></a>
 # **loadPolicy**
-> Object loadPolicy(account, identifier, body)
+> LoadedPolicy loadPolicy(account, identifier, body)
 
 Adds data to the existing Conjur policy.
 
-Adds data to the existing Conjur policy. Deletions are not allowed. Any policy objects that exist on the server but are omitted from the policy file will not be deleted and any explicit deletions in the policy file will result in an error. ##### Permissions required `create` privilege on the policy.
+Adds data to the existing Conjur policy. Deletions are not allowed. Any policy objects that exist on the server but are omitted from the policy file will not be deleted and any explicit deletions in the policy file will result in an error.  ##### Permissions required  `create` privilege on the policy.\" 
 
 ### Parameters
 
@@ -27,7 +27,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**LoadedPolicy**](LoadedPolicy)
 
 ### Authorization
 
@@ -40,11 +40,11 @@ Name | Type | Description  | Notes
 
 <a name="replacePolicy"></a>
 # **replacePolicy**
-> Object replacePolicy(account, identifier, body)
+> LoadedPolicy replacePolicy(account, identifier, body)
 
 Loads or replaces a Conjur policy document.
 
-Loads or replaces a Conjur policy document.  **Any policy data which already exists on the server but is not explicitly specified in the new policy file will be deleted!**.
+Loads or replaces a Conjur policy document.  **Any policy data which already exists on the server but is not explicitly specified in the new policy file will be deleted!**. 
 
 ### Parameters
 
@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**LoadedPolicy**](LoadedPolicy)
 
 ### Authorization
 
@@ -69,11 +69,11 @@ Name | Type | Description  | Notes
 
 <a name="updatePolicy"></a>
 # **updatePolicy**
-> Object updatePolicy(account, identifier, body)
+> LoadedPolicy updatePolicy(account, identifier, body)
 
 Modifies an existing Conjur policy.
 
-Modifies an existing Conjur policy. Data may be explicitly deleted using the `!delete`, `!revoke`, and `!deny` statements. Unlike `replace` mode, no data is ever implicitly deleted.  ##### Permissions required `create` privilege on the policy.
+Modifies an existing Conjur policy. Data may be explicitly deleted using the `!delete`, `!revoke`, and `!deny` statements. Unlike `replace` mode, no data is ever implicitly deleted.  ##### Permissions required 
 
 ### Parameters
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**LoadedPolicy**](LoadedPolicy)
 
 ### Authorization
 

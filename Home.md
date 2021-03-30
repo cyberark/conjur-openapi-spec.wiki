@@ -9,16 +9,16 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AuthenticationApi* | [**changePassword**](AuthenticationApi#changepassword) | **PUT** /authn/{account}/password | Changes a user’s password.
 *AuthenticationApi* | [**enableAuthenticatorInstance**](AuthenticationApi#enableauthenticatorinstance) | **PATCH** /{authenticator}/{service_id}/{account} | Enables or disables authenticator service instances.
-*AuthenticationApi* | [**getAPIKey**](AuthenticationApi#getapikey) | **GET** /authn/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication.
-*AuthenticationApi* | [**getAPIKeyViaLDAP**](AuthenticationApi#getapikeyvialdap) | **GET** /authn-ldap/{service_id}/{account}/login | Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication.
-*AuthenticationApi* | [**getAccessToken**](AuthenticationApi#getaccesstoken) | **POST** /authn/{account}/{login}/authenticate | Gets a short-lived access token, which is required in the header of most subsequent API requests.
+*AuthenticationApi* | [**getAPIKey**](AuthenticationApi#getapikey) | **GET** /authn/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication. 
+*AuthenticationApi* | [**getAPIKeyViaLDAP**](AuthenticationApi#getapikeyvialdap) | **GET** /authn-ldap/{service_id}/{account}/login | Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication. 
+*AuthenticationApi* | [**getAccessToken**](AuthenticationApi#getaccesstoken) | **POST** /authn/{account}/{login}/authenticate | Gets a short-lived access token, which is required in the header of most subsequent API requests. 
 *AuthenticationApi* | [**getAccessTokenViaAWS**](AuthenticationApi#getaccesstokenviaaws) | **POST** /authn-iam/{service_id}/{account}/{login}/authenticate | Get a short-lived access token for applications running in AWS.
 *AuthenticationApi* | [**getAccessTokenViaAzure**](AuthenticationApi#getaccesstokenviaazure) | **POST** /authn-azure/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Azure.
-*AuthenticationApi* | [**getAccessTokenViaGCP**](AuthenticationApi#getaccesstokenviagcp) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform.
+*AuthenticationApi* | [**getAccessTokenViaGCP**](AuthenticationApi#getaccesstokenviagcp) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform. 
 *AuthenticationApi* | [**getAccessTokenViaKubernetes**](AuthenticationApi#getaccesstokenviakubernetes) | **POST** /authn-k8s/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Kubernetes.
-*AuthenticationApi* | [**getAccessTokenViaLDAP**](AuthenticationApi#getaccesstokenvialdap) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API.
-*AuthenticationApi* | [**getAccessTokenViaOIDC**](AuthenticationApi#getaccesstokenviaoidc) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API.
-*AuthenticationApi* | [**k8sInjectClientCert**](AuthenticationApi#k8sinjectclientcert) | **POST** /authn-k8s/{service_id}/inject_client_cert | For applications running in Kubernetes; sends Conjur a certificate signing request (CSR) and requests a client certificate injected into the application's Kubernetes pod.
+*AuthenticationApi* | [**getAccessTokenViaLDAP**](AuthenticationApi#getaccesstokenvialdap) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
+*AuthenticationApi* | [**getAccessTokenViaOIDC**](AuthenticationApi#getaccesstokenviaoidc) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
+*AuthenticationApi* | [**k8sInjectClientCert**](AuthenticationApi#k8sinjectclientcert) | **POST** /authn-k8s/{service_id}/inject_client_cert | For applications running in Kubernetes; sends Conjur a certificate signing request (CSR) and requests a client certificate injected into the application's Kubernetes pod. 
 *AuthenticationApi* | [**rotateApiKey**](AuthenticationApi#rotateapikey) | **PUT** /authn/{account}/api_key | Rotates a role's API key.
 *CertificateAuthorityApi* | [**sign**](CertificateAuthorityApi#sign) | **POST** /ca/{account}/{service_id}/sign | Gets a signed certificate from the configured Certificate Authority service.
 *HostFactoryApi* | [**createHost**](HostFactoryApi#createhost) | **POST** /host_factories/hosts | Creates a Host using the Host Factory.
@@ -36,7 +36,7 @@ Class | Method | HTTP request | Description
 *RolesApi* | [**removeMemberFromRole**](RolesApi#removememberfromrole) | **DELETE** /roles/{account}/{kind}/{identifier} | Deletes an existing role membership
 *RolesApi* | [**showRole**](RolesApi#showrole) | **GET** /roles/{account}/{kind}/{identifier} | Get role information
 *SecretsApi* | [**createSecret**](SecretsApi#createsecret) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
-*SecretsApi* | [**getSecret**](SecretsApi#getsecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
+*SecretsApi* | [**getSecret**](SecretsApi#getsecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Secret.
 *SecretsApi* | [**getSecrets**](SecretsApi#getsecrets) | **GET** /secrets | Fetch multiple secrets
 *StatusApi* | [**getAuthenticators**](StatusApi#getauthenticators) | **GET** /authenticators | Details about which authenticators are on the Conjur Server
 *StatusApi* | [**getGCPAuthenticatorStatus**](StatusApi#getgcpauthenticatorstatus) | **GET** /authn-gcp/{account}/status | Details whether an authentication service has been configured properly
@@ -47,16 +47,22 @@ Class | Method | HTTP request | Description
 <a name="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [AccessToken](./AccessToken)
  - [AuthenticatorStatus](./AuthenticatorStatus)
  - [AuthenticatorsResponse](./AuthenticatorsResponse)
  - [AzureIdentityToken](./AzureIdentityToken)
  - [CertificateJson](./CertificateJson)
- - [CreateHostRequest](./CreateHostRequest)
+ - [CreateHost](./CreateHost)
+ - [CreateHostForm](./CreateHostForm)
+ - [CreateHostTokenForm](./CreateHostTokenForm)
  - [CsrBody](./CsrBody)
+ - [EnableAuthenticatorSetting](./EnableAuthenticatorSetting)
  - [GoogleIdentityToken](./GoogleIdentityToken)
- - [HostFactoryTokenRequest](./HostFactoryTokenRequest)
- - [InlineObject](./InlineObject)
+ - [LoadedPolicy](./LoadedPolicy)
  - [OIDCToken](./OIDCToken)
+ - [PolicyVersion](./PolicyVersion)
+ - [Resource](./Resource)
+ - [ResourcePermissions](./ResourcePermissions)
  - [ServiceAuthenticators](./ServiceAuthenticators)
  - [WhoAmI](./WhoAmI)
 

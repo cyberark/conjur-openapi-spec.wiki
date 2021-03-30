@@ -5,7 +5,7 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createSecret**](SecretsApi#createSecret) | **POST** /secrets/{account}/{kind}/{identifier} | Creates a secret value within the specified variable.
-[**getSecret**](SecretsApi#getSecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Variable.
+[**getSecret**](SecretsApi#getSecret) | **GET** /secrets/{account}/{kind}/{identifier} | Fetches the value of a secret from the specified Secret.
 [**getSecrets**](SecretsApi#getSecrets) | **GET** /secrets | Fetch multiple secrets
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Creates a secret value within the specified variable.
 
-Creates a secret value within the specified Variable.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
+Creates a secret value within the specified Secret.   Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Secret resources. 
 
 ### Parameters
 
@@ -44,9 +44,9 @@ null (empty response body)
 # **getSecret**
 > String getSecret(account, kind, identifier, version)
 
-Fetches the value of a secret from the specified Variable.
+Fetches the value of a secret from the specified Secret.
 
-Fetches the value of a secret from the specified Variable. The latest version will be retrieved unless the version parameter is specified. The twenty most recent secret versions are retained.  The secret data is returned in the response body.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Variable resources.
+Fetches the value of a secret from the specified Secret. The latest version will be retrieved unless the version parameter is specified. The twenty most recent secret versions are retained.  The secret data is returned in the response body.  Note: Conjur will allow you to add a secret to any resource, but the best practice is to store and retrieve secret data only using Secret resources. 
 
 ### Parameters
 

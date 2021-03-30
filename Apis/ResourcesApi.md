@@ -12,11 +12,11 @@ Method | HTTP request | Description
 
 <a name="showResource"></a>
 # **showResource**
-> Object showResource(account, kind, identifier, permittedRoles, privilege, check, role)
+> Resource showResource(account, kind, identifier, permittedRoles, privilege, check, role)
 
 Shows a description of a single resource.
 
-Details about a single resource. If `permitted_roles` and `privilege` are given, Conjur lists the roles with the specified privilege on the resource. If `check`, `privilege` and `role` are given, Conjur checks if the specified role has the privilege on the resource. If `permitted_roles` and `check` are both given, Conjur responds to the `check` call ONLY. ##### Permissions Required `read` privilege on the resource.
+Details about a single resource.  If `permitted_roles` and `privilege` are given, Conjur lists the roles with the specified privilege on the resource.  If `check`, `privilege` and `role` are given, Conjur checks if the specified role has the privilege on the resource.  If `permitted_roles` and `check` are both given, Conjur responds to the `check` call ONLY.  ##### Permissions Required 
 
 ### Parameters
 
@@ -32,7 +32,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**Resource**](Resource)
 
 ### Authorization
 
@@ -45,11 +45,11 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAccount"></a>
 # **showResourcesForAccount**
-> Object showResourcesForAccount(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForAccount(account, kind, search, offset, limit, count, role, actingAs)
 
 Lists resources within an organization account.
 
-Lists resources within an organization account. If a `kind` query parameter is given, narrows results to only resources of that kind. If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results. If the parameter `count` is `true`, returns only the number of items in the list. ##### Text search If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`.
+Lists resources within an organization account.  If a `kind` query parameter is given, narrows results to only resources of that kind.  If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results.  If the parameter `count` is `true`, returns only the number of items in the list.  ##### Text search  If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`. 
 
 ### Parameters
 
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**List**](Resource)
 
 ### Authorization
 
@@ -79,11 +79,11 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAllAccounts"></a>
 # **showResourcesForAllAccounts**
-> Object showResourcesForAllAccounts(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForAllAccounts(account, kind, search, offset, limit, count, role, actingAs)
 
 Lists resources within an organization account.
 
-Lists resources within an organization account. In the absence of an `account` query parameter, shows results for the account of the authorization token user. If an `account` query parameter is given, shows results for the specified account. If a `kind` query parameter is given, narrows results to only resources of that kind. If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results. If the parameter `count` is `true`, returns only the number of items in the list. ##### Text search If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`.
+Lists resources within an organization account.  In the absence of an `account` query parameter, shows results for the account of the authorization token user.  If an `account` query parameter is given, shows results for the specified account.  If a `kind` query parameter is given, narrows results to only resources of that kind.  If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results.  If the parameter `count` is `true`, returns only the number of items in the list.  ##### Text search  If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`.\" 
 
 ### Parameters
 
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**List**](Resource)
 
 ### Authorization
 
@@ -113,11 +113,11 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForKind"></a>
 # **showResourcesForKind**
-> Object showResourcesForKind(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForKind(account, kind, search, offset, limit, count, role, actingAs)
 
 Lists resources of the same kind within an organization account.
 
-Lists resources of the same kind within an organization account. Kinds of resources include: policy, user, host, group, layer, or variable If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results. If the parameter `count` is `true`, returns only the number of items in the list. ##### Text search If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`.
+Lists resources of the same kind within an organization account.  Kinds of resources include: policy, user, host, group, layer, or variable  If a `limit` is given, returns no more than that number of results. Providing an `offset` skips a number of resources before returning the rest. In addition, providing an `offset` will give `limit` a default value of 10 if none other is provided. These two parameters can be combined to page through results.  If the parameter `count` is `true`, returns only the number of items in the list.  ##### Text search  If the `search` parameter is provided, narrows results to those pertaining to the search query. Search works across resource IDs and the values of annotations. It weighs results so that those with matching id or a matching value of an annotation called `name` appear first, then those with another matching annotation value, and finally those with a matching  `kind`. 
 
 ### Parameters
 
@@ -134,7 +134,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Object**](object)
+[**List**](Resource)
 
 ### Authorization
 
