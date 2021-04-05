@@ -10,6 +10,25 @@ The root spec file is located in `spec/openapi.yml` and has several functions:
 
 Each of the other files in the `/spec/` directory define the actual functionality of each path and the components/schemas which are only used in those paths.
 
+Note that all files contained in the `spec` directory are not meant for actual use,
+they contain special annotations which need to be processed using the `bin/transform`
+script depending on whether you want the Enterprise or OSS version of the spec.
+
+#### Spec Annotations
+
+In various places in the spec you will see objects named `x-conjur-settings`, these are annotation objects which cause the `bin/transform` script to take special action with the object they are placed in.
+
+e.g.
+
+```yaml
+someObject:
+  x-conjur-settings:
+    enterprise-only: true
+  other-info: ...
+```
+
+Would tell the transform that `someObject` is only available for Conjur Enterprise so we should remove it from the OSS version.
+
 #### The $ref keyword
 
 The `$ref` keyword is often used in the Conjur OpenAPI spec in order to reference external YAML objects. This is done in order to reduce duplication and allow the spec to be split across multiple files. The syntax is shown below:
