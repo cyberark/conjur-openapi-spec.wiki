@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="showResource"></a>
 # **showResource**
-> Resource showResource(account, kind, identifier, permittedRoles, privilege, check, role)
+> Resource showResource(account, kind, identifier, permittedRoles, privilege, check, role, xRequestId)
 
 Shows a description of a single resource.
 
@@ -29,6 +29,7 @@ Name | Type | Description  | Notes
  **privilege** | **String**| Level of privilege to filter on. Can only be used in combination with `permitted_roles` or `check` parameter. | [optional] [default to null]
  **check** | **Boolean**| Check whether a role has a privilege on a resource. | [optional] [default to null]
  **role** | **String**| Role to check privilege on. Can only be used in combination with `check` parameter. | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -45,7 +46,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAccount"></a>
 # **showResourcesForAccount**
-> List showResourcesForAccount(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForAccount(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
 
 Lists resources within an organization account.
 
@@ -63,6 +64,7 @@ Name | Type | Description  | Notes
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
  **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -79,7 +81,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAllAccounts"></a>
 # **showResourcesForAllAccounts**
-> List showResourcesForAllAccounts(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForAllAccounts(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
 
 Lists resources within an organization account.
 
@@ -97,6 +99,7 @@ Name | Type | Description  | Notes
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
  **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -113,7 +116,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForKind"></a>
 # **showResourcesForKind**
-> List showResourcesForKind(account, kind, search, offset, limit, count, role, actingAs)
+> List showResourcesForKind(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
 
 Lists resources of the same kind within an organization account.
 
@@ -131,6 +134,7 @@ Name | Type | Description  | Notes
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
  **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

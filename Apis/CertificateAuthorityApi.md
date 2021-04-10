@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="sign"></a>
 # **sign**
-> CertificateJson sign(account, serviceId, csr, ttl, accept)
+> CertificateJson sign(account, serviceId, csr, ttl, accept, xRequestId)
 
 Gets a signed certificate from the configured Certificate Authority service.
 
@@ -24,6 +24,7 @@ Name | Type | Description  | Notes
  **csr** | **String**|  | [default to null]
  **ttl** | **String**|  | [default to null]
  **accept** | **String**| Setting the Accept header to `application/x-pem-file` allows Conjur to respond with a formatted certificate | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

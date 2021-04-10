@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="loadPolicy"></a>
 # **loadPolicy**
-> LoadedPolicy loadPolicy(account, identifier, body)
+> LoadedPolicy loadPolicy(account, identifier, body, xRequestId)
 
 Adds data to the existing Conjur policy.
 
@@ -24,6 +24,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to update | [default to null]
  **body** | **String**| Policy |
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -40,7 +41,7 @@ Name | Type | Description  | Notes
 
 <a name="replacePolicy"></a>
 # **replacePolicy**
-> LoadedPolicy replacePolicy(account, identifier, body)
+> LoadedPolicy replacePolicy(account, identifier, body, xRequestId)
 
 Loads or replaces a Conjur policy document.
 
@@ -53,6 +54,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to load (root if no root policy has been loaded yet) | [default to null]
  **body** | **String**| Policy |
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -69,7 +71,7 @@ Name | Type | Description  | Notes
 
 <a name="updatePolicy"></a>
 # **updatePolicy**
-> LoadedPolicy updatePolicy(account, identifier, body)
+> LoadedPolicy updatePolicy(account, identifier, body, xRequestId)
 
 Modifies an existing Conjur policy.
 
@@ -82,6 +84,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to update | [default to null]
  **body** | **String**| Policy |
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

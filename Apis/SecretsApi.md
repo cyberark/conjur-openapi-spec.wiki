@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createSecret"></a>
 # **createSecret**
-> createSecret(account, kind, identifier, expirations, body)
+> createSecret(account, kind, identifier, expirations, xRequestId, body)
 
 Creates a secret value within the specified variable.
 
@@ -25,6 +25,7 @@ Name | Type | Description  | Notes
  **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **expirations** | **String**| Tells the server to reset the variables expiration date | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **body** | **File**| Secret data | [optional]
 
 ### Return type
@@ -42,7 +43,7 @@ null (empty response body)
 
 <a name="getSecret"></a>
 # **getSecret**
-> String getSecret(account, kind, identifier, version)
+> String getSecret(account, kind, identifier, version, xRequestId)
 
 Fetches the value of a secret from the specified Secret.
 
@@ -56,6 +57,7 @@ Name | Type | Description  | Notes
  **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **version** | **Integer**| (**Optional**) Version you want to retrieve (Conjur keeps the last 20 versions of a secret) | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -72,7 +74,7 @@ Name | Type | Description  | Notes
 
 <a name="getSecrets"></a>
 # **getSecrets**
-> Object getSecrets(variableIds, acceptEncoding)
+> Object getSecrets(variableIds, acceptEncoding, xRequestId)
 
 Fetch multiple secrets
 
@@ -84,6 +86,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variableIds** | **String**| Comma-delimited, URL-encoded resource IDs of the variables. | [default to null]
  **acceptEncoding** | **String**| Set the encoding of the response object | [optional] [default to null] [enum: base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

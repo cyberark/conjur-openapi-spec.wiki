@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 <a name="changePassword"></a>
 # **changePassword**
-> changePassword(account, body)
+> changePassword(account, body, xRequestId)
 
 Changes a user’s password.
 
@@ -33,6 +33,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **body** | **String**| New password |
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -49,7 +50,7 @@ null (empty response body)
 
 <a name="enableAuthenticatorInstance"></a>
 # **enableAuthenticatorInstance**
-> enableAuthenticatorInstance(authenticator, serviceId, account, enabled)
+> enableAuthenticatorInstance(authenticator, serviceId, account, xRequestId, enabled)
 
 Enables or disables authenticator service instances.
 
@@ -62,6 +63,7 @@ Name | Type | Description  | Notes
  **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **enabled** | **Boolean**|  | [optional] [default to null]
 
 ### Return type
@@ -79,7 +81,7 @@ null (empty response body)
 
 <a name="getAPIKey"></a>
 # **getAPIKey**
-> String getAPIKey(account)
+> String getAPIKey(account, xRequestId)
 
 Gets the API key of a user given the username and password via HTTP Basic Authentication. 
 
@@ -90,6 +92,7 @@ Passwords are stored in the Conjur database using `bcrypt` with a work factor of
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -106,7 +109,7 @@ Name | Type | Description  | Notes
 
 <a name="getAPIKeyViaLDAP"></a>
 # **getAPIKeyViaLDAP**
-> String getAPIKeyViaLDAP(serviceId, account)
+> String getAPIKeyViaLDAP(serviceId, account, xRequestId)
 
 Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication. 
 
@@ -118,6 +121,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -134,7 +138,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessToken"></a>
 # **getAccessToken**
-> String getAccessToken(account, login, body, acceptEncoding)
+> String getAccessToken(account, login, body, acceptEncoding, xRequestId)
 
 Gets a short-lived access token, which is required in the header of most subsequent API requests. 
 
@@ -148,6 +152,7 @@ Name | Type | Description  | Notes
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **body** | **String**| API Key |
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -164,7 +169,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaAWS"></a>
 # **getAccessTokenViaAWS**
-> String getAccessTokenViaAWS(serviceId, account, login, body, acceptEncoding)
+> String getAccessTokenViaAWS(serviceId, account, login, body, acceptEncoding, xRequestId)
 
 Get a short-lived access token for applications running in AWS.
 
@@ -179,6 +184,7 @@ Name | Type | Description  | Notes
  **login** | **String**| URL-encoded login name. For hosts, the login name is `host/<host-id>` | [default to null]
  **body** | **String**| AWS Signature header |
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -195,7 +201,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaAzure"></a>
 # **getAccessTokenViaAzure**
-> String getAccessTokenViaAzure(serviceId, account, login, acceptEncoding, jwt)
+> String getAccessTokenViaAzure(serviceId, account, login, acceptEncoding, xRequestId, jwt)
 
 Gets a short-lived access token for applications running in Azure.
 
@@ -209,6 +215,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
@@ -226,7 +233,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaGCP"></a>
 # **getAccessTokenViaGCP**
-> String getAccessTokenViaGCP(account, acceptEncoding, jwt)
+> String getAccessTokenViaGCP(account, acceptEncoding, xRequestId, jwt)
 
 Gets a short-lived access token for applications running in Google Cloud Platform. 
 
@@ -238,6 +245,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to null] [enum: base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
@@ -255,7 +263,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaKubernetes"></a>
 # **getAccessTokenViaKubernetes**
-> String getAccessTokenViaKubernetes(serviceId, account, login, acceptEncoding)
+> String getAccessTokenViaKubernetes(serviceId, account, login, acceptEncoding, xRequestId)
 
 Gets a short-lived access token for applications running in Kubernetes.
 
@@ -269,6 +277,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -285,7 +294,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaLDAP"></a>
 # **getAccessTokenViaLDAP**
-> String getAccessTokenViaLDAP(serviceId, account, login, acceptEncoding, body)
+> String getAccessTokenViaLDAP(serviceId, account, login, acceptEncoding, xRequestId, body)
 
 Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
 
@@ -299,6 +308,7 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **body** | **String**| API key | [optional]
 
 ### Return type
@@ -316,7 +326,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaOIDC"></a>
 # **getAccessTokenViaOIDC**
-> String getAccessTokenViaOIDC(serviceId, account, idToken)
+> String getAccessTokenViaOIDC(serviceId, account, xRequestId, idToken)
 
 Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
 
@@ -328,6 +338,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **idToken** | **String**|  | [optional] [default to null]
 
 ### Return type
@@ -345,7 +356,7 @@ Name | Type | Description  | Notes
 
 <a name="k8sInjectClientCert"></a>
 # **k8sInjectClientCert**
-> k8sInjectClientCert(serviceId, body, hostIdPrefix)
+> k8sInjectClientCert(serviceId, body, hostIdPrefix, xRequestId)
 
 For applications running in Kubernetes; sends Conjur a certificate signing request (CSR) and requests a client certificate injected into the application&#39;s Kubernetes pod. 
 
@@ -358,6 +369,7 @@ Name | Type | Description  | Notes
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **body** | **String**| Valid certificate signing request that includes the host identity suffix as the CSR common name  |
  **hostIdPrefix** | **String**| Dot-separated policy tree, prefixed by `host.`, where the application identity is defined | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -374,7 +386,7 @@ null (empty response body)
 
 <a name="rotateApiKey"></a>
 # **rotateApiKey**
-> String rotateApiKey(account, role)
+> String rotateApiKey(account, role, xRequestId)
 
 Rotates a role&#39;s API key.
 
@@ -386,6 +398,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **role** | **String**| (**Optional**) role specifier in `{kind}:{identifier}` format  ##### Permissions required  `update` privilege on the role whose API key is being rotated.  | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="addMemberToRole"></a>
 # **addMemberToRole**
-> addMemberToRole(account, kind, identifier, members, member)
+> addMemberToRole(account, kind, identifier, members, member, xRequestId)
 
 Update or modify an existing role membership
 
@@ -26,6 +26,7 @@ Name | Type | Description  | Notes
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -42,7 +43,7 @@ null (empty response body)
 
 <a name="removeMemberFromRole"></a>
 # **removeMemberFromRole**
-> removeMemberFromRole(account, kind, identifier, members, member)
+> removeMemberFromRole(account, kind, identifier, members, member, xRequestId)
 
 Deletes an existing role membership
 
@@ -57,6 +58,7 @@ Name | Type | Description  | Notes
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -73,7 +75,7 @@ null (empty response body)
 
 <a name="showRole"></a>
 # **showRole**
-> Object showRole(account, kind, identifier, all, memberships, members, offset, limit, count, search, graph)
+> Object showRole(account, kind, identifier, all, memberships, members, offset, limit, count, search, graph, xRequestId)
 
 Get role information
 
@@ -94,6 +96,7 @@ Name | Type | Description  | Notes
  **count** | **Boolean**| When listing members, if `true`, return only the count of members. | [optional] [default to null]
  **search** | **String**| When listing members, the results will be narrowed to only those matching the provided string | [optional] [default to null]
  **graph** | **String**| If included in the query returns a graph view of the role | [optional] [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 

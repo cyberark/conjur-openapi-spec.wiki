@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createHost"></a>
 # **createHost**
-> CreateHost createHost(id, annotations)
+> CreateHost createHost(id, xRequestId, annotations)
 
 Creates a Host using the Host Factory.
 
@@ -22,6 +22,7 @@ Creates a Host using the Host Factory and returns a JSON description of it.  Req
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**| Identifier of the host to be created. It will be created within the account of the host factory. | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **annotations** | [**Object**](./Object)| Annotations to apply to the new host | [optional] [default to null]
 
 ### Return type
@@ -39,7 +40,7 @@ Name | Type | Description  | Notes
 
 <a name="createToken"></a>
 # **createToken**
-> List createToken(expiration, hostFactory, count, cidr)
+> List createToken(expiration, hostFactory, xRequestId, count, cidr)
 
 Creates one or more host identity tokens.
 
@@ -51,6 +52,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **expiration** | **String**| `ISO 8601 datetime` denoting a requested expiration time. | [default to null]
  **hostFactory** | **String**| Fully qualified host factory ID | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **count** | **Integer**| Number of host tokens to create | [optional] [default to null]
  **cidr** | [**List**](./List)| Number of host tokens to create | [optional] [default to null]
 
@@ -69,7 +71,7 @@ Name | Type | Description  | Notes
 
 <a name="revokeToken"></a>
 # **revokeToken**
-> revokeToken(token)
+> revokeToken(token, xRequestId)
 
 Revokes a token, immediately disabling it.
 
@@ -80,6 +82,7 @@ Revokes a token, immediately disabling it.  ##### Permissions required  `update`
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **String**| The host factory token to revoke | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
