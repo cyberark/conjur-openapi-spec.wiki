@@ -165,7 +165,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: text/plain
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="getAccessTokenViaAWS"></a>
 # **getAccessTokenViaAWS**
@@ -197,7 +197,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: text/plain
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="getAccessTokenViaAzure"></a>
 # **getAccessTokenViaAzure**
@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/x-www-form-urlencoded
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="getAccessTokenViaGCP"></a>
 # **getAccessTokenViaGCP**
@@ -290,7 +290,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="getAccessTokenViaLDAP"></a>
 # **getAccessTokenViaLDAP**
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: text/plain
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="getAccessTokenViaOIDC"></a>
 # **getAccessTokenViaOIDC**
@@ -352,7 +352,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/x-www-form-urlencoded
-- **Accept**: text/plain, application/json
+- **Accept**: text/plain
 
 <a name="k8sInjectClientCert"></a>
 # **k8sInjectClientCert**

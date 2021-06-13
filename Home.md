@@ -47,7 +47,6 @@ Class | Method | HTTP request | Description
 <a name="documentation-for-models"></a>
 ## Documentation for Models
 
- - [AccessToken](./AccessToken)
  - [AuthenticatorStatus](./AuthenticatorStatus)
  - [AuthenticatorsResponse](./AuthenticatorsResponse)
  - [AzureIdentityToken](./AzureIdentityToken)
@@ -63,6 +62,7 @@ Class | Method | HTTP request | Description
  - [PolicyVersion](./PolicyVersion)
  - [Resource](./Resource)
  - [ResourcePermissions](./ResourcePermissions)
+ - [ResourceSecrets](./ResourceSecrets)
  - [ServiceAuthenticators](./ServiceAuthenticators)
  - [WhoAmI](./WhoAmI)
 

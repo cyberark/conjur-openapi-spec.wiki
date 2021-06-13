@@ -36,7 +36,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: text/yaml, text/x-yaml, application/x-yaml, text/plain
+- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
 - **Accept**: application/json
 
 <a name="replacePolicy"></a>
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: text/yaml, text/x-yaml, application/x-yaml, text/plain
+- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
 - **Accept**: application/json
 
 <a name="updatePolicy"></a>
@@ -96,6 +96,6 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: text/yaml, text/x-yaml, application/x-yaml, text/plain
+- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
 - **Accept**: application/json
 

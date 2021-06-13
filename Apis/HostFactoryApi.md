@@ -40,7 +40,7 @@ Name | Type | Description  | Notes
 
 <a name="createToken"></a>
 # **createToken**
-> List createToken(expiration, hostFactory, xRequestId, count, cidr)
+> List createToken(expiration, hostFactory, xRequestId, cidr, count)
 
 Creates one or more host identity tokens.
 
@@ -53,8 +53,8 @@ Name | Type | Description  | Notes
  **expiration** | **String**| `ISO 8601 datetime` denoting a requested expiration time. | [default to null]
  **hostFactory** | **String**| Fully qualified host factory ID | [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
- **count** | **Integer**| Number of host tokens to create | [optional] [default to null]
  **cidr** | [**List**](./List)| Number of host tokens to create | [optional] [default to null]
+ **count** | **Integer**| Number of host tokens to create | [optional] [default to null]
 
 ### Return type
 

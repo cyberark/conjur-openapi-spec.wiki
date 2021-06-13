@@ -26,7 +26,7 @@ Name | Type | Description  | Notes
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **expirations** | **String**| Tells the server to reset the variables expiration date | [optional] [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
- **body** | **File**| Secret data | [optional]
+ **body** | **String**| Secret data | [optional]
 
 ### Return type
 
@@ -38,7 +38,7 @@ null (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: text/plain
+- **Content-Type**: application/octet-stream
 - **Accept**: Not defined
 
 <a name="getSecret"></a>
