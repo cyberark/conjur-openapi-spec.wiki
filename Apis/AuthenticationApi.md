@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**getAccessTokenViaAWS**](AuthenticationApi#getAccessTokenViaAWS) | **POST** /authn-iam/{service_id}/{account}/{login}/authenticate | Get a short-lived access token for applications running in AWS.
 [**getAccessTokenViaAzure**](AuthenticationApi#getAccessTokenViaAzure) | **POST** /authn-azure/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Azure.
 [**getAccessTokenViaGCP**](AuthenticationApi#getAccessTokenViaGCP) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform. 
+[**getAccessTokenViaJWT**](AuthenticationApi#getAccessTokenViaJWT) | **POST** /authn-jwt/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. 
 [**getAccessTokenViaKubernetes**](AuthenticationApi#getAccessTokenViaKubernetes) | **POST** /authn-k8s/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Kubernetes.
 [**getAccessTokenViaLDAP**](AuthenticationApi#getAccessTokenViaLDAP) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
 [**getAccessTokenViaOIDC**](AuthenticationApi#getAccessTokenViaOIDC) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
@@ -60,7 +61,7 @@ Allows you to either enable or disable a given authenticator service instance.  
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure]
+ **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
@@ -160,7 +161,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
 
 ### HTTP request headers
 
@@ -192,7 +193,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
 
 ### HTTP request headers
 
@@ -224,7 +225,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
 
 ### HTTP request headers
 
@@ -254,7 +255,37 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/x-www-form-urlencoded
+- **Accept**: text/plain
+
+<a name="getAccessTokenViaJWT"></a>
+# **getAccessTokenViaJWT**
+> String getAccessTokenViaJWT(account, serviceId, xRequestId, jwt)
+
+Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. 
+
+Use the JWT Authenticator to leverage the identity layer provided by JWT to authenticate with Conjur. 
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account** | **String**| Organization account name | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **jwt** | **String**|  | [optional] [default to null]
+
+### Return type
+
+[**String**](string)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -317,7 +348,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
 
 ### HTTP request headers
 
@@ -347,7 +378,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+No authorization required
 
 ### HTTP request headers
 

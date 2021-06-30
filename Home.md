@@ -15,6 +15,7 @@ Class | Method | HTTP request | Description
 *AuthenticationApi* | [**getAccessTokenViaAWS**](AuthenticationApi#getaccesstokenviaaws) | **POST** /authn-iam/{service_id}/{account}/{login}/authenticate | Get a short-lived access token for applications running in AWS.
 *AuthenticationApi* | [**getAccessTokenViaAzure**](AuthenticationApi#getaccesstokenviaazure) | **POST** /authn-azure/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Azure.
 *AuthenticationApi* | [**getAccessTokenViaGCP**](AuthenticationApi#getaccesstokenviagcp) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform. 
+*AuthenticationApi* | [**getAccessTokenViaJWT**](AuthenticationApi#getaccesstokenviajwt) | **POST** /authn-jwt/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. 
 *AuthenticationApi* | [**getAccessTokenViaKubernetes**](AuthenticationApi#getaccesstokenviakubernetes) | **POST** /authn-k8s/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Kubernetes.
 *AuthenticationApi* | [**getAccessTokenViaLDAP**](AuthenticationApi#getaccesstokenvialdap) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
 *AuthenticationApi* | [**getAccessTokenViaOIDC**](AuthenticationApi#getaccesstokenviaoidc) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
@@ -57,6 +58,7 @@ Class | Method | HTTP request | Description
  - [CsrBody](./CsrBody)
  - [EnableAuthenticatorSetting](./EnableAuthenticatorSetting)
  - [GoogleIdentityToken](./GoogleIdentityToken)
+ - [JWTToken](./JWTToken)
  - [LoadedPolicy](./LoadedPolicy)
  - [OIDCToken](./OIDCToken)
  - [PolicyVersion](./PolicyVersion)
