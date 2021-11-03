@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**getAccessTokenViaAzure**](AuthenticationApi#getAccessTokenViaAzure) | **POST** /authn-azure/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Azure.
 [**getAccessTokenViaGCP**](AuthenticationApi#getAccessTokenViaGCP) | **POST** /authn-gcp/{account}/authenticate | Gets a short-lived access token for applications running in Google Cloud Platform. 
 [**getAccessTokenViaJWT**](AuthenticationApi#getAccessTokenViaJWT) | **POST** /authn-jwt/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. 
+[**getAccessTokenViaJWTWithId**](AuthenticationApi#getAccessTokenViaJWTWithId) | **POST** /authn-jwt/{service_id}/{account}/{id}/authenticate | Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. Covers the case of use of optional URL parameter \&quot;ID\&quot; 
 [**getAccessTokenViaKubernetes**](AuthenticationApi#getAccessTokenViaKubernetes) | **POST** /authn-k8s/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for applications running in Kubernetes.
 [**getAccessTokenViaLDAP**](AuthenticationApi#getAccessTokenViaLDAP) | **POST** /authn-ldap/{service_id}/{account}/{login}/authenticate | Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
 [**getAccessTokenViaOIDC**](AuthenticationApi#getAccessTokenViaOIDC) | **POST** /authn-oidc/{service_id}/{account}/authenticate | Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
@@ -275,6 +276,37 @@ Use the JWT Authenticator to leverage the identity layer provided by JWT to auth
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
+ **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **jwt** | **String**|  | [optional] [default to null]
+
+### Return type
+
+[**String**](string)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/x-www-form-urlencoded
+- **Accept**: text/plain
+
+<a name="getAccessTokenViaJWTWithId"></a>
+# **getAccessTokenViaJWTWithId**
+> String getAccessTokenViaJWTWithId(account, id, serviceId, xRequestId, jwt)
+
+Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. Covers the case of use of optional URL parameter \&quot;ID\&quot; 
+
+Use the JWT Authenticator to leverage the identity layer provided by JWT to authenticate with Conjur. 
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account** | **String**| Organization account name | [default to null]
+ **id** | **String**| Organization user id | [default to null]
  **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
