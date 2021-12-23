@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**changePassword**](AuthenticationApi#changePassword) | **PUT** /authn/{account}/password | Changes a user’s password.
+[**enableAuthenticator**](AuthenticationApi#enableAuthenticator) | **PATCH** /{authenticator}/{account} | Enables or disables authenticator defined without service_id.
 [**enableAuthenticatorInstance**](AuthenticationApi#enableAuthenticatorInstance) | **PATCH** /{authenticator}/{service_id}/{account} | Enables or disables authenticator service instances.
 [**getAPIKey**](AuthenticationApi#getAPIKey) | **GET** /authn/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication. 
 [**getAPIKeyViaLDAP**](AuthenticationApi#getAPIKeyViaLDAP) | **GET** /authn-ldap/{service_id}/{account}/login | Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication. 
@@ -48,6 +49,36 @@ null (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: text/plain
+- **Accept**: Not defined
+
+<a name="enableAuthenticator"></a>
+# **enableAuthenticator**
+> enableAuthenticator(authenticator, account, xRequestId, enabled)
+
+Enables or disables authenticator defined without service_id.
+
+Allows you to either enable or disable a given authenticator that does not have service_id (For example: authn-gcp).  When you enable or disable an authenticator via this endpoint, the status of the authenticator is stored in the Conjur database. The enablement status of the authenticator service may be overridden by setting the `CONJUR_AUTHENTICATORS` environment variable on the Conjur server; in the case where this environment variable is set, the database record of whether the authenticator service is enabled will be ignored.  **This endpoint is part of an early implementation of support for enabling Conjur authenticators via the API, and is currently available at the Community (or early alpha) level. This endpoint is still subject to breaking changes in the future.** 
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
+ **account** | **String**| Organization account name | [default to null]
+ **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **enabled** | **Boolean**|  | [optional] [default to null]
+
+### Return type
+
+null (empty response body)
+
+### Authorization
+
+[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+
+### HTTP request headers
+
+- **Content-Type**: application/x-www-form-urlencoded
 - **Accept**: Not defined
 
 <a name="enableAuthenticatorInstance"></a>

@@ -8,6 +8,7 @@ All URIs are relative to *http://localhost*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AuthenticationApi* | [**changePassword**](AuthenticationApi#changepassword) | **PUT** /authn/{account}/password | Changes a user’s password.
+*AuthenticationApi* | [**enableAuthenticator**](AuthenticationApi#enableauthenticator) | **PATCH** /{authenticator}/{account} | Enables or disables authenticator defined without service_id.
 *AuthenticationApi* | [**enableAuthenticatorInstance**](AuthenticationApi#enableauthenticatorinstance) | **PATCH** /{authenticator}/{service_id}/{account} | Enables or disables authenticator service instances.
 *AuthenticationApi* | [**getAPIKey**](AuthenticationApi#getapikey) | **GET** /authn/{account}/login | Gets the API key of a user given the username and password via HTTP Basic Authentication. 
 *AuthenticationApi* | [**getAPIKeyViaLDAP**](AuthenticationApi#getapikeyvialdap) | **GET** /authn-ldap/{service_id}/{account}/login | Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication. 
