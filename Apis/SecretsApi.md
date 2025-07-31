@@ -22,7 +22,7 @@ Creates a secret value within the specified Secret.   Note: Conjur will allow yo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource - in almost all cases this should be `variable` | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **expirations** | **String**| Tells the server to reset the variables expiration date | [optional] [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
@@ -54,7 +54,7 @@ Fetches the value of a secret from the specified Secret. The latest version will
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource - in almost all cases this should be `variable` | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource - in almost all cases this should be `variable` | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| URL-encoded variable ID | [default to null]
  **version** | **Integer**| (**Optional**) Version you want to retrieve (Conjur keeps the last 20 versions of a secret) | [optional] [default to null]
  **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]

@@ -22,7 +22,7 @@ Updates or modifies an existing role membership.  If a role A is granted to a ro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
@@ -54,7 +54,7 @@ Deletes an existing role membership.  If a role A is granted to a role B, then r
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
@@ -86,7 +86,7 @@ Gets detailed information about a specific role, including the role members.  If
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **all** | **String**| Returns an array of Role IDs representing all role memberships, expanded recursively. | [optional] [default to null]
  **memberships** | **String**| Returns all direct role memberships (members not expanded recursively). | [optional] [default to null]

@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**annotations** | [**List**](string.md) |  | [optional] [default to null]
+**annotations** | [**List**](PolicyAnnotation.md) |  | [optional] [default to null]
 **createdUnderscoreat** | [**String**](string.md) |  | [optional] [default to null]
 **id** | [**String**](string.md) |  | [optional] [default to null]
 **owner** | [**String**](string.md) |  | [optional] [default to null]

@@ -23,7 +23,7 @@ Details about a single resource.  If `permitted_roles` and `privilege` are given
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the resource for which to get the information about | [default to null]
  **permittedRoles** | **Boolean**| Lists the roles which have the named privilege on a resource. | [optional] [default to null]
  **privilege** | **String**| Level of privilege to filter on. Can only be used in combination with `permitted_roles` or `check` parameter. | [optional] [default to null]
@@ -57,7 +57,7 @@ Lists resources within an organization account.  If a `kind` query parameter is 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [optional] [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
@@ -92,7 +92,7 @@ Lists resources within an organization account.  In the absence of an `account` 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [optional] [default to null]
- **kind** | **String**| Type of resource | [optional] [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
@@ -127,7 +127,7 @@ Lists resources of the same kind within an organization account.  Kinds of resou
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | **String**| Type of resource | [default to null]
+ **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
