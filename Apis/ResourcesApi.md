@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="showResource"></a>
 # **showResource**
-> Resource showResource(account, kind, identifier, permittedRoles, privilege, check, role, xRequestId)
+> showResourcesForAllAccounts_200_response_oneOf_inner showResource(accountkindidentifierpermitted\_rolesprivilegecheckroleX-Request-Id)
 
 Shows a description of a single resource.
 
@@ -23,17 +23,17 @@ Details about a single resource.  If `permitted_roles` and `privilege` are given
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the resource for which to get the information about | [default to null]
- **permittedRoles** | **Boolean**| Lists the roles which have the named privilege on a resource. | [optional] [default to null]
+ **permitted\_roles** | **Boolean**| Lists the roles which have the named privilege on a resource. | [optional] [default to null]
  **privilege** | **String**| Level of privilege to filter on. Can only be used in combination with `permitted_roles` or `check` parameter. | [optional] [default to null]
  **check** | **Boolean**| Check whether a role has a privilege on a resource. | [optional] [default to null]
  **role** | **String**| Role to check privilege on. Can only be used in combination with `check` parameter. | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**Resource**](Resource)
+[**showResourcesForAllAccounts_200_response_oneOf_inner**](showResourcesForAllAccounts_200_response_oneOf_inner)
 
 ### Authorization
 
@@ -46,7 +46,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAccount"></a>
 # **showResourcesForAccount**
-> List showResourcesForAccount(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
+> showResourcesForAllAccounts_200_response showResourcesForAccount(accountkindsearchoffsetlimitcountroleacting\_asX-Request-Id)
 
 Lists resources within an organization account.
 
@@ -57,18 +57,18 @@ Lists resources within an organization account.  If a `kind` query parameter is 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **acting\_as** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**List**](Resource)
+[**showResourcesForAllAccounts_200_response**](showResourcesForAllAccounts_200_response)
 
 ### Authorization
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForAllAccounts"></a>
 # **showResourcesForAllAccounts**
-> List showResourcesForAllAccounts(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
+> showResourcesForAllAccounts_200_response showResourcesForAllAccounts(accountkindsearchoffsetlimitcountroleacting\_asX-Request-Id)
 
 Lists resources within an organization account.
 
@@ -92,18 +92,18 @@ Lists resources within an organization account.  In the absence of an `account` 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [optional] [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [optional] [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **acting\_as** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**List**](Resource)
+[**showResourcesForAllAccounts_200_response**](showResourcesForAllAccounts_200_response)
 
 ### Authorization
 
@@ -116,7 +116,7 @@ Name | Type | Description  | Notes
 
 <a name="showResourcesForKind"></a>
 # **showResourcesForKind**
-> List showResourcesForKind(account, kind, search, offset, limit, count, role, actingAs, xRequestId)
+> showResourcesForAllAccounts_200_response showResourcesForKind(accountkindsearchoffsetlimitcountroleacting\_asX-Request-Id)
 
 Lists resources of the same kind within an organization account.
 
@@ -127,18 +127,18 @@ Lists resources of the same kind within an organization account.  Kinds of resou
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **search** | **String**| Filter resources based on this value by name | [optional] [default to null]
  **offset** | **Integer**| When listing resources, start at this item number. | [optional] [default to null]
  **limit** | **Integer**| When listing resources, return up to this many results. | [optional] [default to null]
  **count** | **Boolean**| When listing resources, if `true`, return only the count of the results. | [optional] [default to null]
  **role** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **actingAs** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **acting\_as** | **String**| Retrieves the resources list for a different role if the authenticated role has access | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**List**](Resource)
+[**showResourcesForAllAccounts_200_response**](showResourcesForAllAccounts_200_response)
 
 ### Authorization
 

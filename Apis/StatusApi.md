@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="getAuthenticators"></a>
 # **getAuthenticators**
-> AuthenticatorsResponse getAuthenticators(xRequestId)
+> getAuthenticators_200_response getAuthenticators(X-Request-Id)
 
 Details about which authenticators are on the Conjur Server
 
@@ -22,15 +22,15 @@ Response contains three members: installed, configured, and enabled.  installed:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**AuthenticatorsResponse**](AuthenticatorsResponse)
+[**getAuthenticators_200_response**](getAuthenticators_200_response)
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+[basicAuth](Home#basicAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -39,7 +39,7 @@ Name | Type | Description  | Notes
 
 <a name="getGCPAuthenticatorStatus"></a>
 # **getGCPAuthenticatorStatus**
-> AuthenticatorStatus getGCPAuthenticatorStatus(account, xRequestId)
+> getGCPAuthenticatorStatus_200_response getGCPAuthenticatorStatus(accountX-Request-Id)
 
 Details whether an authentication service has been configured properly
 
@@ -50,11 +50,11 @@ Once the status webservice has been properly configured and the relevant user gr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| The organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**AuthenticatorStatus**](AuthenticatorStatus)
+[**getGCPAuthenticatorStatus_200_response**](getGCPAuthenticatorStatus_200_response)
 
 ### Authorization
 
@@ -63,11 +63,11 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/jsontext/html
 
 <a name="getServiceAuthenticatorStatus"></a>
 # **getServiceAuthenticatorStatus**
-> AuthenticatorStatus getServiceAuthenticatorStatus(authenticator, serviceId, account, xRequestId)
+> getGCPAuthenticatorStatus_200_response getServiceAuthenticatorStatus(authenticatorservice\_idaccountX-Request-Id)
 
 Details whether an authentication service has been configured properly
 
@@ -78,13 +78,13 @@ Once the status webservice has been properly configured and the relevant user gr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **authenticator** | **String**| The type of authenticator | [default to null]
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| The organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**AuthenticatorStatus**](AuthenticatorStatus)
+[**getGCPAuthenticatorStatus_200_response**](getGCPAuthenticatorStatus_200_response)
 
 ### Authorization
 
@@ -93,11 +93,11 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/jsontext/html
 
 <a name="whoAmI"></a>
 # **whoAmI**
-> WhoAmI whoAmI(xRequestId)
+> whoAmI_200_response whoAmI(X-Request-Id)
 
 Provides information about the client making an API request.
 
@@ -107,11 +107,11 @@ WhoAmI provides information about the client making an API request. It can be us
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**WhoAmI**](WhoAmI)
+[**whoAmI_200_response**](whoAmI_200_response)
 
 ### Authorization
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="loadPolicy"></a>
 # **loadPolicy**
-> LoadedPolicy loadPolicy(account, identifier, body, xRequestId)
+> replacePolicy_201_response loadPolicy(accountidentifierbodyX-Request-Id)
 
 Adds data to the existing Conjur policy.
 
@@ -24,11 +24,11 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to update | [default to null]
  **body** | **String**| Policy |
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**LoadedPolicy**](LoadedPolicy)
+[**replacePolicy_201_response**](replacePolicy_201_response)
 
 ### Authorization
 
@@ -36,12 +36,12 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
+- **Content-Type**: application/x-yamltext/plaintext/x-yamltext/yaml
 - **Accept**: application/json
 
 <a name="replacePolicy"></a>
 # **replacePolicy**
-> LoadedPolicy replacePolicy(account, identifier, body, xRequestId)
+> replacePolicy_201_response replacePolicy(accountidentifierbodyX-Request-Id)
 
 Loads or replaces a Conjur policy document.
 
@@ -54,11 +54,11 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to load (root if no root policy has been loaded yet) | [default to null]
  **body** | **String**| Policy |
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**LoadedPolicy**](LoadedPolicy)
+[**replacePolicy_201_response**](replacePolicy_201_response)
 
 ### Authorization
 
@@ -66,12 +66,12 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
+- **Content-Type**: application/x-yamltext/plaintext/x-yamltext/yaml
 - **Accept**: application/json
 
 <a name="updatePolicy"></a>
 # **updatePolicy**
-> LoadedPolicy updatePolicy(account, identifier, body, xRequestId)
+> replacePolicy_201_response updatePolicy(accountidentifierbodyX-Request-Id)
 
 Modifies an existing Conjur policy.
 
@@ -84,11 +84,11 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **identifier** | **String**| ID of the policy to update | [default to null]
  **body** | **String**| Policy |
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**LoadedPolicy**](LoadedPolicy)
+[**replacePolicy_201_response**](replacePolicy_201_response)
 
 ### Authorization
 
@@ -96,6 +96,6 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/x-yaml, text/plain, text/x-yaml, text/yaml
+- **Content-Type**: application/x-yamltext/plaintext/x-yamltext/yaml
 - **Accept**: application/json
 

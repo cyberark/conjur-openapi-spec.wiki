@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="showPublicKeys"></a>
 # **showPublicKeys**
-> String showPublicKeys(account, kind, identifier, xRequestId)
+> String showPublicKeys(accountkindidentifierX-Request-Id)
 
 Shows all public keys for a resource.
 
@@ -20,17 +20,17 @@ Shows all public keys for a resource as newline delimited string for compatibili
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
- **identifier** | **String**| ID of the resource for which to get the information about | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **kind** | [**String**](./String)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **identifier** | [**String**](./String)| ID of the resource for which to get the information about | [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+[basicAuth](Home#basicAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="addMemberToRole"></a>
 # **addMemberToRole**
-> addMemberToRole(account, kind, identifier, members, member, xRequestId)
+> addMemberToRole(accountkindidentifiermembersmemberX-Request-Id)
 
 Update or modify an existing role membership
 
@@ -22,11 +22,11 @@ Updates or modifies an existing role membership.  If a role A is granted to a ro
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -43,7 +43,7 @@ null (empty response body)
 
 <a name="removeMemberFromRole"></a>
 # **removeMemberFromRole**
-> removeMemberFromRole(account, kind, identifier, members, member, xRequestId)
+> removeMemberFromRole(accountkindidentifiermembersmemberX-Request-Id)
 
 Deletes an existing role membership
 
@@ -54,11 +54,11 @@ Deletes an existing role membership.  If a role A is granted to a role B, then r
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **members** | **String**| Returns a list of the Role's members. | [default to null]
  **member** | **String**| The identifier of the Role to be added as a member. | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -75,7 +75,7 @@ null (empty response body)
 
 <a name="showRole"></a>
 # **showRole**
-> Object showRole(account, kind, identifier, all, memberships, members, offset, limit, count, search, graph, xRequestId)
+> Object showRole(accountkindidentifierallmembershipsmembersoffsetlimitcountsearchgraphX-Request-Id)
 
 Get role information
 
@@ -86,7 +86,7 @@ Gets detailed information about a specific role, including the role members.  If
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **kind** | [**Kind**](./Kind)| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
+ **kind** | **String**| Type of resource | [default to null] [enum: variable, policy, user, role, host, host_factory, group, layer]
  **identifier** | **String**| ID of the role for which to get the information about | [default to null]
  **all** | **String**| Returns an array of Role IDs representing all role memberships, expanded recursively. | [optional] [default to null]
  **memberships** | **String**| Returns all direct role memberships (members not expanded recursively). | [optional] [default to null]
@@ -96,11 +96,11 @@ Name | Type | Description  | Notes
  **count** | **Boolean**| When listing members, if `true`, return only the count of members. | [optional] [default to null]
  **search** | **String**| When listing members, the results will be narrowed to only those matching the provided string | [optional] [default to null]
  **graph** | **String**| If included in the query returns a graph view of the role | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**Object**](object)
+**Object**
 
 ### Authorization
 

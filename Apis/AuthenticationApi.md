@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 <a name="changePassword"></a>
 # **changePassword**
-> changePassword(account, body, xRequestId)
+> changePassword(accountbodyX-Request-Id)
 
 Changes a user’s password.
 
@@ -36,7 +36,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **body** | **String**| New password |
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -53,7 +53,7 @@ null (empty response body)
 
 <a name="enableAuthenticator"></a>
 # **enableAuthenticator**
-> enableAuthenticator(authenticator, account, xRequestId, enabled)
+> enableAuthenticator(authenticatoraccountX-Request-Idenabled)
 
 Enables or disables authenticator defined without service_id.
 
@@ -63,9 +63,9 @@ Allows you to either enable or disable a given authenticator that does not have 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
+ **authenticator** | **String**| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
  **account** | **String**| Organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **enabled** | **Boolean**|  | [optional] [default to null]
 
 ### Return type
@@ -74,7 +74,7 @@ null (empty response body)
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+[basicAuth](Home#basicAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -83,7 +83,7 @@ null (empty response body)
 
 <a name="enableAuthenticatorInstance"></a>
 # **enableAuthenticatorInstance**
-> enableAuthenticatorInstance(authenticator, serviceId, account, xRequestId, enabled)
+> enableAuthenticatorInstance(authenticatorservice\_idaccountX-Request-Idenabled)
 
 Enables or disables authenticator service instances.
 
@@ -93,10 +93,10 @@ Allows you to either enable or disable a given authenticator service instance.  
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **authenticator** | [**ServiceAuthenticators**](./ServiceAuthenticators)| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **authenticator** | **String**| The authenticator to update | [default to null] [enum: authn-iam, authn-oidc, authn-ldap, authn-k8s, authn-gcp, authn-azure, authn-jwt]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **enabled** | **Boolean**|  | [optional] [default to null]
 
 ### Return type
@@ -114,7 +114,7 @@ null (empty response body)
 
 <a name="getAPIKey"></a>
 # **getAPIKey**
-> String getAPIKey(account, xRequestId)
+> String getAPIKey(accountX-Request-Id)
 
 Gets the API key of a user given the username and password via HTTP Basic Authentication. 
 
@@ -125,11 +125,11 @@ Passwords are stored in the Conjur database using `bcrypt` with a work factor of
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -142,7 +142,7 @@ Name | Type | Description  | Notes
 
 <a name="getAPIKeyViaLDAP"></a>
 # **getAPIKeyViaLDAP**
-> String getAPIKeyViaLDAP(serviceId, account, xRequestId)
+> String getAPIKeyViaLDAP(service\_idaccountX-Request-Id)
 
 Gets the Conjur API key of a user given the LDAP username and password via HTTP Basic Authentication. 
 
@@ -152,13 +152,13 @@ Exchange your LDAP credentials for a Conjur API key. Once the API key is obtaine
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -171,7 +171,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessToken"></a>
 # **getAccessToken**
-> String getAccessToken(account, login, body, acceptEncoding, xRequestId)
+> String getAccessToken(accountloginbodyAccept-EncodingX-Request-Id)
 
 Gets a short-lived access token, which is required in the header of most subsequent API requests. 
 
@@ -184,12 +184,12 @@ Name | Type | Description  | Notes
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
  **body** | **String**| API Key |
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -202,7 +202,7 @@ No authorization required
 
 <a name="getAccessTokenViaAWS"></a>
 # **getAccessTokenViaAWS**
-> String getAccessTokenViaAWS(serviceId, account, login, body, acceptEncoding, xRequestId)
+> String getAccessTokenViaAWS(service\_idaccountloginbodyAccept-EncodingX-Request-Id)
 
 Get a short-lived access token for applications running in AWS.
 
@@ -212,16 +212,16 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For hosts, the login name is `host/<host-id>` | [default to null]
  **body** | **String**| AWS Signature header |
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -234,7 +234,7 @@ No authorization required
 
 <a name="getAccessTokenViaAzure"></a>
 # **getAccessTokenViaAzure**
-> String getAccessTokenViaAzure(serviceId, account, login, acceptEncoding, xRequestId, jwt)
+> String getAccessTokenViaAzure(service\_idaccountloginAccept-EncodingX-Request-Idjwt)
 
 Gets a short-lived access token for applications running in Azure.
 
@@ -244,16 +244,16 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -266,7 +266,7 @@ No authorization required
 
 <a name="getAccessTokenViaGCP"></a>
 # **getAccessTokenViaGCP**
-> String getAccessTokenViaGCP(account, acceptEncoding, xRequestId, jwt)
+> String getAccessTokenViaGCP(accountAccept-EncodingX-Request-Idjwt)
 
 Gets a short-lived access token for applications running in Google Cloud Platform. 
 
@@ -277,13 +277,13 @@ Use the GCP Authenticator API to send an authentication request from a Google Cl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to null] [enum: base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to null] [enum: base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -296,7 +296,7 @@ No authorization required
 
 <a name="getAccessTokenViaJWT"></a>
 # **getAccessTokenViaJWT**
-> String getAccessTokenViaJWT(account, serviceId, xRequestId, jwt)
+> String getAccessTokenViaJWT(accountservice\_idX-Request-Idjwt)
 
 Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. 
 
@@ -307,13 +307,13 @@ Use the JWT Authenticator to leverage the identity layer provided by JWT to auth
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -326,7 +326,7 @@ No authorization required
 
 <a name="getAccessTokenViaJWTWithId"></a>
 # **getAccessTokenViaJWTWithId**
-> String getAccessTokenViaJWTWithId(account, id, serviceId, xRequestId, jwt)
+> String getAccessTokenViaJWTWithId(accountidservice\_idX-Request-Idjwt)
 
 Gets a short-lived access token for applications using JSON Web Token (JWT) to access the Conjur API. Covers the case of use of optional URL parameter \&quot;ID\&quot; 
 
@@ -338,13 +338,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **id** | **String**| Organization user id | [default to null]
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **jwt** | **String**|  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -357,7 +357,7 @@ No authorization required
 
 <a name="getAccessTokenViaKubernetes"></a>
 # **getAccessTokenViaKubernetes**
-> String getAccessTokenViaKubernetes(serviceId, account, login, acceptEncoding, xRequestId)
+> String getAccessTokenViaKubernetes(service\_idaccountloginAccept-EncodingX-Request-Id)
 
 Gets a short-lived access token for applications running in Kubernetes.
 
@@ -367,15 +367,15 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -388,7 +388,7 @@ Name | Type | Description  | Notes
 
 <a name="getAccessTokenViaLDAP"></a>
 # **getAccessTokenViaLDAP**
-> String getAccessTokenViaLDAP(serviceId, account, login, acceptEncoding, xRequestId, body)
+> String getAccessTokenViaLDAP(service\_idaccountloginAccept-EncodingX-Request-Idbody)
 
 Gets a short-lived access token for users and hosts using their LDAP identity to access the Conjur API. 
 
@@ -398,16 +398,16 @@ The access token is used to communicate to the REST API that the bearer of the t
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
  **login** | **String**| URL-encoded login name. For users, it’s the user ID. For hosts, the login name is `host/<host-id>` | [default to null]
- **acceptEncoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Accept-Encoding** | **String**| Setting the Accept-Encoding header to base64 will return a pre-encoded access token | [optional] [default to application/json] [enum: application/json, base64]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
  **body** | **String**| API key | [optional]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -420,7 +420,7 @@ No authorization required
 
 <a name="getAccessTokenViaOIDC"></a>
 # **getAccessTokenViaOIDC**
-> String getAccessTokenViaOIDC(serviceId, account, xRequestId, idToken)
+> String getAccessTokenViaOIDC(service\_idaccountX-Request-Idid\_token)
 
 Gets a short-lived access token for applications using OpenID Connect (OIDC) to access the Conjur API. 
 
@@ -430,14 +430,14 @@ Use the OIDC Authenticator to leverage the identity layer provided by OIDC to au
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **account** | **String**| Organization account name | [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
- **idToken** | **String**|  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **id\_token** | **String**|  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
@@ -450,7 +450,7 @@ No authorization required
 
 <a name="k8sInjectClientCert"></a>
 # **k8sInjectClientCert**
-> k8sInjectClientCert(serviceId, body, hostIdPrefix, xRequestId)
+> k8sInjectClientCert(service\_idbodyHost-Id-PrefixX-Request-Id)
 
 For applications running in Kubernetes; sends Conjur a certificate signing request (CSR) and requests a client certificate injected into the application&#39;s Kubernetes pod. 
 
@@ -460,10 +460,10 @@ This request sends a Certificate Signing Request to Conjur, which uses the Kuber
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **serviceId** | **String**| URL-Encoded authenticator service ID | [default to null]
+ **service\_id** | **String**| URL-Encoded authenticator service ID | [default to null]
  **body** | **String**| Valid certificate signing request that includes the host identity suffix as the CSR common name  |
- **hostIdPrefix** | **String**| Dot-separated policy tree, prefixed by `host.`, where the application identity is defined | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **Host-Id-Prefix** | **String**| Dot-separated policy tree, prefixed by `host.`, where the application identity is defined | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
@@ -471,7 +471,7 @@ null (empty response body)
 
 ### Authorization
 
-[basicAuth](Home#basicAuth), [conjurAuth](Home#conjurAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls)
+[basicAuth](Home#basicAuth), [conjurKubernetesMutualTls](Home#conjurKubernetesMutualTls), [conjurAuth](Home#conjurAuth)
 
 ### HTTP request headers
 
@@ -480,7 +480,7 @@ null (empty response body)
 
 <a name="rotateApiKey"></a>
 # **rotateApiKey**
-> String rotateApiKey(account, role, xRequestId)
+> String rotateApiKey(accountroleX-Request-Id)
 
 Rotates a role&#39;s API key.
 
@@ -492,11 +492,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account** | **String**| Organization account name | [default to null]
  **role** | **String**| (**Optional**) role specifier in `{kind}:{identifier}` format  ##### Permissions required  `update` privilege on the role whose API key is being rotated.  | [optional] [default to null]
- **xRequestId** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
+ **X-Request-Id** | **String**| Add an ID to the request being made so it can be tracked in Conjur. If not provided the server will automatically generate one.  | [optional] [default to null]
 
 ### Return type
 
-[**String**](string)
+**String**
 
 ### Authorization
 
